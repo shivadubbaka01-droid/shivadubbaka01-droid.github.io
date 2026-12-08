@@ -1,464 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171C1B">
-<meta name="description" content="The personal portfolio of Shivaprasad Dubbaka — professional experience, projects, ideas and future ventures.">
-<title>Shivaprasad Dubbaka | Dubbaka.in</title>
-
-<style>
-:root {
-  --bg: #F6F5F0;
-  --dark: #171C1B;
-  --muted: #747B76;
-  --accent: #80B7A6;
-  --line: #E3E4DC;
-  --white: #FFFFFF;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
-  line-height: 1.65;
-}
-a { color: inherit; text-decoration: none; }
-.container { width: min(1120px, 90%); margin: auto; }
-
-header {
-  height: 82px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-nav { display: flex; justify-content: space-between; align-items: center; }
-.logo { font-size: 25px; font-weight: 800; letter-spacing: -1.5px; }
-.logo span { color: #5E9C88; }
-.navlinks { display: flex; gap: 30px; align-items: center; }
-.navlinks a { font-size: 13px; color: #555D57; }
-.navlinks a:hover { color: #42816D; }
-.nav-cta {
-  border: 1px solid var(--dark);
-  padding: 10px 17px;
-  border-radius: 4px;
-  color: var(--dark) !important;
-}
-
-.hero {
-  min-height: 620px;
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  align-items: center;
-  gap: 55px;
-  padding-top: 70px;
-  padding-bottom: 70px;
-}
-.eyebrow {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: #538C78;
-  font-weight: 700;
-}
-.hero h1 {
-  font-size: clamp(48px, 7vw, 82px);
-  line-height: 1.06;
-  letter-spacing: -5px;
-  margin: 25px 0;
-  font-weight: 750;
-}
-.hero h1 span { color: #639C88; }
-.hero-copy {
-  max-width: 560px;
-  color: var(--muted);
-  font-size: 17px;
-}
-.actions { display: flex; gap: 14px; margin-top: 35px; flex-wrap: wrap; }
-.btn {
-  padding: 14px 22px;
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 650;
-  border-radius: 4px;
-  transition: .2s;
-}
-.btn-primary { background: var(--dark); color: white; }
-.btn-primary:hover { background: #345B4C; }
-.btn-outline { border: 1px solid #BCC2BA; }
-.btn-outline:hover { border-color: var(--dark); }
-
-.hero-card {
-  background: var(--dark);
-  color: white;
-  min-height: 370px;
-  border-radius: 8px;
-  padding: 35px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-}
-.hero-card::after {
-  content: "";
-  width: 240px;
-  height: 240px;
-  border: 1px solid #52665C;
-  border-radius: 50%;
-  position: absolute;
-  right: -85px;
-  top: -75px;
-  box-shadow: 0 0 0 25px #26312B, 0 0 0 50px #202923;
-  opacity: .65;
-}
-.card-small { color: #A7B9AD; font-size: 11px; letter-spacing: 2px; }
-.card-initials {
-  font-size: 105px;
-  font-weight: 800;
-  letter-spacing: -10px;
-  color: #91BDAA;
-  line-height: 1;
-}
-.card-bottom { font-size: 14px; color: #C5D0C8; }
-.card-bottom strong { color: white; display: block; font-size: 20px; }
-
-section { padding: 100px 0; }
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  margin-bottom: 45px;
-}
-.section-head h2 {
-  font-size: clamp(32px, 4vw, 48px);
-  letter-spacing: -2px;
-  line-height: 1.15;
-  margin-top: 12px;
-}
-.section-desc { color: var(--muted); max-width: 360px; font-size: 14px; }
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 75px;
-}
-.about-text { color: #646C66; font-size: 16px; }
-.about-text p + p { margin-top: 18px; }
-.about-highlight {
-  border-left: 3px solid var(--accent);
-  padding: 5px 0 5px 23px;
-  font-size: 21px;
-  line-height: 1.5;
-  font-weight: 600;
-}
-.dark-section { background: var(--dark); color: white; }
-.dark-section .eyebrow { color: #91BDAA; }
-.dark-section .section-desc { color: #B5BDB6; }
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.skill {
-  border: 1px solid #46504A;
-  padding: 25px;
-  border-radius: 5px;
-}
-.skill span { color: #91BDAA; font-size: 12px; }
-.skill h3 { margin: 12px 0 7px; font-size: 18px; }
-.skill p { color: #B4BDB6; font-size: 13px; }
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.project {
-  background: white;
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-.project-number { color: #669C88; font-size: 12px; letter-spacing: 2px; }
-.project h3 { font-size: 22px; margin: 20px 0 10px; }
-.project p { color: var(--muted); font-size: 14px; }
-.project-tag {
-  display: inline-block;
-  margin-top: 20px;
-  font-size: 11px;
-  color: #477A66;
-  background: #EDF4EF;
-  padding: 5px 10px;
-  border-radius: 3px;
-}
-
-.vision {
-  background: #E8EEE7;
-  padding: 65px;
-  border-radius: 7px;
-}
-.vision h2 {
-  font-size: clamp(32px, 5vw, 53px);
-  letter-spacing: -2px;
-  max-width: 650px;
-  line-height: 1.15;
-  margin: 20px 0;
-}
-.vision p { max-width: 580px; color: #66716A; }
-
-.contact {
-  background: #DDE9E1;
-  padding: 70px;
-  border-radius: 7px;
-  text-align: center;
-}
-.contact h2 { font-size: clamp(35px, 5vw, 55px); letter-spacing: -2px; }
-.contact p { color: #68746C; margin: 15px auto 25px; max-width: 500px; }
-
-footer {
-  padding: 30px 0;
-  border-top: 1px solid var(--line);
-}
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-@media(max-width: 750px) {
-  header { height: auto; padding: 20px 0; }
-  .navlinks { gap: 13px; flex-wrap: wrap; justify-content: flex-end; }
-  .navlinks a { font-size: 11px; }
-  .nav-cta { display: none; }
-  .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 65px; }
-  .hero h1 { letter-spacing: -3px; }
-  .hero-card { min-height: 290px; }
-  .card-initials { font-size: 80px; }
-  section { padding: 70px 0; }
-  .section-head { display: block; }
-  .section-desc { margin-top: 15px; }
-  .about-grid, .project-grid { grid-template-columns: 1fr; gap: 30px; }
-  .skill-grid { grid-template-columns: 1fr 1fr; }
-  .vision, .contact { padding: 35px 25px; }
-  .footer-inner { flex-direction: column; }
-}
-@media(max-width: 420px) {
-  .skill-grid { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Shivaprasad Dubbaka — professional journey, projects, ideas and future ventures.">
+  <title>Shivaprasad Dubbaka — Dubbaka.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('dubbaka-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
 </head>
-
 <body>
-
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#">DUBBAKA<span>.</span></a>
-      <div class="navlinks">
-        <a href="#about">About</a>
-        <a href="#skills">Expertise</a>
-        <a href="#projects">Projects</a>
-        <a href="#vision">Vision</a>
-        <a class="nav-cta" href="#contact">Connect ↗</a>
-      </div>
+  <div class="progress" id="progress"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Dubbaka home">DUBBAKA<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#experience">Journey</a><a href="#work">Projects</a><a href="#ventures">Ventures</a>
     </nav>
-  </div>
-</header>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme"><span class="theme-icon">☼</span></button>
+      <a class="button button-small button-dark" href="#contact">Let's connect <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
 
-<main>
-  <div class="container">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">WELCOME TO MY DIGITAL SPACE</div>
-        <h1>Shivaprasad<br>Dubbaka<span>.</span></h1>
-        <p class="hero-copy">
-          A professional journey shaped by curiosity, coordination
-          and a passion for turning ideas into meaningful work.
-          Exploring new possibilities in business, technology and innovation.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#about">Explore my journey ↗</a>
-          <a class="btn btn-outline" href="#projects">Discover projects</a>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PERSONAL SPACE · PROFESSIONAL MINDSET</p>
+        <h1>Curious by nature.<br><em>Driven to build.</em></h1>
+        <p class="hero-lede">I'm <strong>Shivaprasad Dubbaka</strong> — exploring the intersection of business, products, data and ideas. This is where my journey comes together, and where the next chapter begins.</p>
+        <div class="hero-buttons">
+          <a class="button button-dark" href="#work">Explore my work <span>↘</span></a>
+          <a class="text-link" href="#about">A little about me <span>→</span></a>
+        </div>
+        <div class="hero-meta"><span><b class="status-dot"></b> Open to meaningful connections</span><span>Based in India</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Decorative abstract animated composition">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div><div class="art-disc"></div>
+        <div class="art-caption caption-top">THINK / MAKE / LEARN</div>
+        <div class="art-caption caption-bottom">A WORK IN PROGRESS <span>✳</span></div>
+        <div class="art-sticker">SD<span>.</span></div>
+        <div class="floating-note note-one">Ideas into action ↗</div>
+        <div class="floating-note note-two">Always learning ✳</div>
+      </div>
+      <a class="scroll-cue" href="#about"><span class="scroll-wheel"></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="intro section-wrap section-pad" id="about">
+      <div class="section-kicker reveal">01 / THE PERSON</div>
+      <div class="intro-grid">
+        <h2 class="reveal">A practical mind<br>with a <em>curious side.</em></h2>
+        <div class="intro-text reveal">
+          <p>I’m Shivaprasad Dubbaka. My professional experience includes sales coordination, customer communication and supporting business processes. I enjoy understanding how products work, how teams deliver, and how information can help people make better decisions.</p>
+          <p>Outside day-to-day work, I’m interested in data visualisation, digital tools, process improvement and exploring ideas that could grow into something useful.</p>
+          <a class="under-link" href="#contact">Have an idea to discuss? <span>↗</span></a>
         </div>
       </div>
+      <div class="principles reveal">
+        <div><span>01</span><strong>Stay curious</strong><small>Keep asking better questions.</small></div>
+        <div><span>02</span><strong>Think practically</strong><small>Turn complexity into clear steps.</small></div>
+        <div><span>03</span><strong>Build consistently</strong><small>Make progress through action.</small></div>
+      </div>
+    </section>
 
-      <div class="hero-card">
-        <div class="card-small">A PERSONAL BRAND</div>
-        <div class="card-initials">SD.</div>
-        <div class="card-bottom">
-          <strong>Think. Build. Grow.</strong>
-          Professional identity · Projects · Future ventures
+    <section class="journey section-pad" id="experience">
+      <div class="section-wrap">
+        <div class="section-heading reveal"><div><p class="section-kicker">02 / THE JOURNEY</p><h2>Experience that<br><em>keeps evolving.</em></h2></div><p class="heading-note">A snapshot of the skills and perspectives I continue to develop.</p></div>
+        <div class="journey-layout">
+          <div class="journey-statement reveal"><span class="big-quote">“</span><p>Every role teaches you something. The important part is carrying that learning into what comes next.</p><span class="signature">SHIVAPRASAD DUBBAKA</span></div>
+          <div class="timeline reveal">
+            <article class="timeline-item"><span class="timeline-marker"></span><div class="timeline-top"><span>PROFESSIONAL EXPERIENCE</span><span>ONGOING</span></div><h3>Sales coordination & customer support</h3><p>Coordinating customer requirements, quotations, order-related communication and internal follow-ups.</p></article>
+            <article class="timeline-item"><span class="timeline-marker"></span><div class="timeline-top"><span>PRODUCT LEARNING</span><span>ONGOING</span></div><h3>Building product understanding</h3><p>Learning about ACP products, specifications, applications and how product knowledge supports customer conversations.</p></article>
+            <article class="timeline-item"><span class="timeline-marker"></span><div class="timeline-top"><span>DATA & DIGITAL TOOLS</span><span>ONGOING</span></div><h3>Turning information into insight</h3><p>Developing practical skills in Excel, Power BI and digital workflows for reporting and process improvement.</p></article>
+          </div>
         </div>
       </div>
     </section>
-  </div>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">01 / ABOUT ME</div>
-          <h2>A little about<br>my journey.</h2>
-        </div>
-        <p class="section-desc">
-          Every experience adds a new perspective.
-          This is where I bring my professional journey together.
-        </p>
+    <section class="capabilities section-wrap section-pad">
+      <div class="section-heading reveal"><div><p class="section-kicker">03 / WHAT I BRING</p><h2>Different skills.<br><em>One mindset.</em></h2></div><p class="heading-note">A blend of practical experience, product curiosity and a growing digital toolkit.</p></div>
+      <div class="capability-grid">
+        <article class="capability-card reveal"><span class="card-index">01</span><div class="line-icon">↗</div><h3>Sales coordination</h3><p>Customer coordination, quotations, order follow-ups and clear internal communication.</p><span class="card-foot">COMMUNICATION · EXECUTION</span></article>
+        <article class="capability-card reveal"><span class="card-index">02</span><div class="line-icon">◇</div><h3>Product knowledge</h3><p>Understanding product specifications, applications and customer requirements.</p><span class="card-foot">PRODUCT · CUSTOMER</span></article>
+        <article class="capability-card reveal"><span class="card-index">03</span><div class="line-icon">▥</div><h3>Excel & reporting</h3><p>Organising information, working with spreadsheets and creating useful reports.</p><span class="card-foot">DATA · REPORTING</span></article>
+        <article class="capability-card reveal"><span class="card-index">04</span><div class="line-icon">⌁</div><h3>Power BI</h3><p>Learning data visualisation and interactive dashboards for business reporting.</p><span class="card-foot">VISUALISATION · INSIGHT</span></article>
+        <article class="capability-card reveal"><span class="card-index">05</span><div class="line-icon">⌘</div><h3>SAP SD</h3><p>End-user familiarity with sales and distribution activities and processes.</p><span class="card-foot">ERP · SALES PROCESS</span></article>
+        <article class="capability-card reveal"><span class="card-index">06</span><div class="line-icon">✳</div><h3>Ideas & ventures</h3><p>Exploring practical concepts, digital opportunities and future business possibilities.</p><span class="card-foot">CURIOSITY · INNOVATION</span></article>
       </div>
+    </section>
 
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I'm Shivaprasad Dubbaka, a professional with experience
-            in sales coordination and customer-focused business activities.
-          </p>
-          <p>
-            My interests include product knowledge, business development,
-            data analysis and using technology to make everyday work more effective.
-          </p>
-          <p>
-            This website is my space to share professional experiences,
-            projects, ideas and the ventures I hope to build in the future.
-          </p>
+    <section class="work-section section-pad" id="work">
+      <div class="section-wrap">
+        <div class="section-heading reveal"><div><p class="section-kicker">04 / SELECTED EXPLORATIONS</p><h2>Work in <em>progress.</em></h2></div><p class="heading-note">Projects and experiments that connect everyday challenges with practical solutions.</p></div>
+        <div class="project-list">
+          <article class="project-row reveal"><div class="project-visual visual-dashboard"><div class="mini-window"><div class="mini-top"><i></i><i></i><i></i></div><div class="mini-bars"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="mini-chart"></div></div></div><div class="project-info"><span class="project-type">DATA & ANALYTICS / 01</span><h3>Sales analytics dashboard</h3><p>Exploring ways to turn sales data into clear visual reports that help teams and management understand performance.</p><div class="tags"><span>Excel</span><span>Power BI</span><span>Reporting</span></div></div><span class="project-arrow">↗</span></article>
+          <article class="project-row reveal"><div class="project-visual visual-inventory"><div class="sample-stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>SHADE / SAMPLE / TRACK</span></div><div class="project-info"><span class="project-type">PROCESS IMPROVEMENT / 02</span><h3>Sample inventory system</h3><p>Concept for organising shade-coded product samples, recording movement and making sample tracking more manageable.</p><div class="tags"><span>Inventory</span><span>Excel</span><span>Workflow</span></div></div><span class="project-arrow">↗</span></article>
         </div>
-        <div class="about-highlight">
-          I believe that continuous learning,
-          practical thinking and consistent execution
-          create meaningful opportunities.
-        </div>
+        <p class="project-disclaimer">These are personal explorations and concepts. More project details will be added as they develop.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills" class="dark-section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">02 / AREAS OF INTEREST</div>
-          <h2>What I work<br>and learn with.</h2>
-        </div>
-        <p class="section-desc">
-          A combination of professional experience,
-          product understanding and digital skills.
-        </p>
+    <section class="future section-wrap section-pad" id="ventures">
+      <div class="future-panel reveal">
+        <div class="future-orb"></div><div class="section-kicker">05 / WHAT'S NEXT</div>
+        <div class="future-content"><h2>This space will<br>grow with <em>the journey.</em></h2><p>Dubbaka.in starts as my professional home. Over time, it can become a place for new ventures, useful resources, collaborations and ideas worth sharing.</p><a class="button button-light" href="#contact">Let's build something meaningful <span>↗</span></a></div>
+        <div class="future-foot"><span>PERSONAL BRAND</span><span>FUTURE VENTURES</span><span>BUILT STEP BY STEP</span></div>
       </div>
+    </section>
 
-      <div class="skill-grid">
-        <div class="skill">
-          <span>01</span>
-          <h3>Sales Coordination</h3>
-          <p>Customer coordination, quotations, order follow-ups and internal communication.</p>
-        </div>
-        <div class="skill">
-          <span>02</span>
-          <h3>Product Knowledge</h3>
-          <p>Learning ACP products, specifications, applications and customer requirements.</p>
-        </div>
-        <div class="skill">
-          <span>03</span>
-          <h3>Excel & Reporting</h3>
-          <p>Organising information, working with spreadsheets and business reporting.</p>
-        </div>
-        <div class="skill">
-          <span>04</span>
-          <h3>Power BI</h3>
-          <p>Exploring data visualisation and interactive business dashboards.</p>
-        </div>
-        <div class="skill">
-          <span>05</span>
-          <h3>SAP SD</h3>
-          <p>End-user familiarity with sales and distribution processes.</p>
-        </div>
-        <div class="skill">
-          <span>06</span>
-          <h3>Business Ideas</h3>
-          <p>Exploring practical ideas, digital opportunities and future ventures.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <section class="contact section-wrap section-pad" id="contact">
+      <div class="contact-inner reveal"><p class="section-kicker">06 / GET IN TOUCH</p><h2>Good things begin<br>with a <em>conversation.</em></h2><p>For professional connections, project discussions or interesting ideas, feel free to reach out.</p><a class="contact-email" href="mailto:hello@dubbaka.in">hello@dubbaka.in <span>↗</span></a><div class="contact-note">Replace this email address with your active domain email if it is different.</div></div>
+    </section>
+  </main>
 
-  <section id="projects">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">03 / PROJECTS & EXPLORATION</div>
-          <h2>Ideas into<br>possibilities.</h2>
-        </div>
-        <p class="section-desc">
-          A growing collection of projects and concepts
-          that reflect my interests.
-        </p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project">
-          <div class="project-number">PROJECT 01</div>
-          <h3>Sales Analytics Dashboard</h3>
-          <p>
-            Exploring Excel and Power BI to present sales information
-            through meaningful visual reports and management dashboards.
-          </p>
-          <span class="project-tag">DATA & ANALYTICS</span>
-        </article>
-        <article class="project">
-          <div class="project-number">PROJECT 02</div>
-          <h3>Sample Inventory System</h3>
-          <p>
-            Developing ideas for organising shade-coded product samples,
-            tracking availability and improving sample management.
-          </p>
-          <span class="project-tag">BUSINESS PROCESS</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="vision">
-    <div class="container">
-      <div class="vision">
-        <div class="eyebrow">04 / LOOKING AHEAD</div>
-        <h2>This is more than a portfolio. It's a beginning.</h2>
-        <p>
-          Dubbaka.in will evolve with my journey — from professional
-          experiences and personal projects to new ideas, collaborations
-          and future business ventures.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="contact">
-        <div class="eyebrow">05 / LET'S CONNECT</div>
-        <h2>Good things start<br>with a conversation.</h2>
-        <p>
-          Interested in professional connections, ideas or collaborations?
-          I'd be glad to connect.
-        </p>
-        <a class="btn btn-primary" href="mailto:hello@dubbaka.in">
-          Get in touch ↗
-        </a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container footer-inner">
-    <div><strong>DUBBAKA.</strong> &nbsp; Personal brand & digital home</div>
-    <div>© 2026 Shivaprasad Dubbaka. All rights reserved.</div>
-    <div>dubbaka.in</div>
-  </div>
-</footer>
-
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="#home">DUBBAKA<span>.</span></a><span>Independent thinking. Continuous learning.</span><span>© <span id="year"></span> Shivaprasad Dubbaka</span><a href="#home" class="back-top">BACK TO TOP ↑</a></div></footer>
+  <script src="script.js"></script>
 </body>
 </html>
