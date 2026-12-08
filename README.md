@@ -14,6 +14,6 @@ A responsive, editorial-style personal portfolio with adaptive light/dark theme 
 4. Wait for the Pages deployment to finish.
 
 ## Personalise before sharing
-- Replace `hello@dubbaka.in` in `index.html` if your active contact email is different.
+- Replace `shiva@dubbaka.in` in `index.html` if your active contact email is different.
 - Add your LinkedIn URL and resume when ready.
 - Review the experience and project descriptions to ensure they accurately reflect your own work.
