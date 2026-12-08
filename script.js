@@ -1,51 +1,13 @@
-// Dubbaka.in interactions
-const root = document.documentElement;
-const themeToggle = document.getElementById('themeToggle');
-const themeIcon = document.querySelector('.theme-icon');
-function updateThemeIcon() {
-  themeIcon.textContent = root.dataset.theme === 'dark' ? '☾' : '☼';
+const menuToggle=document.getElementById('menuToggle');
+const menu=document.getElementById('menu');
+menuToggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuToggle.classList.toggle('active',open);menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu')});
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.classList.remove('open');menuToggle.classList.remove('active')}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const progress=document.getElementById('progress');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const art=document.getElementById('heroArt');
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*12;const y=(e.clientY/innerHeight-.5)*12;art.style.transform=`translate3d(${x}px,${y}px,0)`},{passive:true});
 }
-updateThemeIcon();
-
-themeToggle.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  localStorage.setItem('dubbaka-theme', next);
-  updateThemeIcon();
-});
-
-const menuToggle = document.getElementById('menuToggle');
-const nav = document.querySelector('.desktop-nav');
-menuToggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
-
-// Reveal sections as they enter the viewport.
-const revealItems = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealItems.forEach(item => observer.observe(item));
-} else {
-  revealItems.forEach(item => item.classList.add('visible'));
-}
-
-// Reading progress indicator.
-const progress = document.getElementById('progress');
-window.addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-}, { passive: true });
-
-document.getElementById('year').textContent = new Date().getFullYear();

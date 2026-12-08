@@ -1,18 +1,22 @@
-# Dubbaka.in portfolio
+# Dubbaka — immersive portfolio
 
-A responsive, editorial-style personal portfolio with adaptive light/dark theme and subtle interactions.
+A responsive, Lusion-inspired creative portfolio concept for Dubbaka Shivaprasad and future ventures.
 
 ## Files
-- `index.html` — page content and structure
-- `style.css` — layout, colours, responsive styling and animations
-- `script.js` — theme switch, mobile navigation, scroll reveals and reading progress
+- `index.html` — all website content and sections
+- `style.css` — layout, colours, typography, visual effects and responsive styling
+- `script.js` — menu, scroll reveal, reading progress and cursor-reactive hero motion
 
-## Publish with GitHub Pages
-1. Upload all three files to the root of your GitHub Pages repository.
-2. Commit the changes to the `main` branch.
-3. In repository Settings → Pages, select **Deploy from a branch**, branch **main**, folder **/(root)**.
-4. Wait for the Pages deployment to finish.
+## Before publishing
+1. Open `index.html` and replace `hello@dubbaka.in` if this is not your real contact email.
+2. Review every description and project. The dashboard and sample-inventory items are presented as explorations/concepts, not completed client work.
+3. Update the title, biography and contact details as needed.
 
-## Personalise before sharing
-- Add your LinkedIn URL and resume when ready.
-- Review the experience and project descriptions to ensure they accurately reflect your own work.
+## Publish to GitHub Pages
+1. Extract the ZIP.
+2. Open your GitHub Pages repository.
+3. Upload `index.html`, `style.css`, `script.js` and `README.md` into the repository root.
+4. Replace the old files when prompted and commit the changes.
+5. Visit `https://dubbaka.in` after GitHub Pages finishes publishing.
+
+The design uses Google Fonts from Google Fonts. All animation and graphics are CSS/JavaScript generated; no paid image or 3D asset subscription is required.
