@@ -1,956 +1,284 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dubbaka Shivaprasad — Sales Coordination, Reporting & O2C Support</title>
-  <meta name="description" content="Sales coordination professional with 9+ years in building materials — O2C support, debtor monitoring, sales reporting, and MIS dashboards. Based in Hyderabad.">
-  <meta name="author" content="Dubbaka Shivaprasad">
-  <link rel="canonical" href="https://dubbaka.in/">
-
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Dubbaka Shivaprasad — Sales Coordination & Reporting">
-  <meta property="og:description" content="9+ years turning sales operations into clean reporting — O2C support, debtor monitoring, and MIS dashboards.">
-  <meta property="og:url" content="https://dubbaka.in/">
-  <meta property="og:image" content="https://dubbaka.in/og-image.png">
-  <meta property="og:site_name" content="Dubbaka Shivaprasad">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Dubbaka Shivaprasad",
-    "url": "https://dubbaka.in/",
-    "jobTitle": "Sales Coordinator",
-    "telephone": "+91-89859-35760",
-    "email": "shiva@dubbaka.in",
-    "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Osmania University" },
-    "knowsAbout": ["Sales Coordination", "Order-to-Cash", "Debtor Monitoring", "MIS Reporting", "Sales Analytics", "ACP Products"],
-    "sameAs": ["https://www.linkedin.com/in/shiva-prasad-dubbaka-94174b299"]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #08060f;
-      --bg-soft: #0f0b1a;
-      --fg: #f5f3ff;
-      --muted: rgba(245,243,255,0.62);
-      --line: rgba(255,255,255,0.1);
-      --line-strong: rgba(255,255,255,0.24);
-
-      --violet: #8b5cf6;
-      --pink: #ec4899;
-      --cyan: #06b6d4;
-      --amber: #f59e0b;
-
-      --gradient-hero: linear-gradient(120deg, #8b5cf6 0%, #ec4899 45%, #06b6d4 100%);
-      --gradient-warm: linear-gradient(120deg, #ec4899 0%, #f59e0b 100%);
-
-      --mono: "DM Mono", ui-monospace, monospace;
-      --sans: "Manrope", system-ui, -apple-system, sans-serif;
-      --max: 1080px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      #liquid { display: none; }
-      .cursor-glow, .particles, .ripple, .btn-primary::before { display: none !important; }
-      .hero h1 .word > span, .fade-up, .reveal {
-        opacity: 1 !important; transform: none !important; animation: none !important; filter: none !important;
-      }
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    a:hover { opacity: 0.85; }
-    img { max-width: 100%; display: block; }
-    ::selection { background: var(--violet); color: white; }
-
-    /* Progress Bar */
-    .progress {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
-      background: var(--gradient-hero);
-      z-index: 100;
-      transition: width 0.1s linear;
-    }
-
-    /* Cursor Glow */
-    .cursor-glow {
-      position: fixed; top: 0; left: 0;
-      width: 450px; height: 450px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(139,92,246,0.4) 0%, rgba(236,72,153,0.15) 40%, transparent 70%);
-      pointer-events: none;
-      z-index: 1;
-      mix-blend-mode: screen;
-      will-change: transform;
-      transform: translate3d(-500px, -500px, 0);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    body:hover .cursor-glow { opacity: 0.85; }
-    @media (hover: none) { .cursor-glow { display: none; } }
-
-    /* Nav */
-    .nav {
-      position: sticky; top: 0; z-index: 90;
-      backdrop-filter: blur(16px);
-      background: rgba(8,6,15,0.72);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      max-width: var(--max); margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.1rem 1.5rem;
-    }
-    .brand {
-      font-family: var(--mono); font-size: 0.85rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      display: flex; align-items: center; gap: 0.6rem;
-    }
-    .brand::before {
-      content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--gradient-hero);
-      animation: pulse 3s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.7; }
-    }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a {
-      font-family: var(--mono); font-size: 0.75rem;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65;
-      position: relative;
-      transition: opacity 0.2s, color 0.2s;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible { opacity: 1; color: var(--fg); }
-    .nav-links a::after {
-      content: ""; position: absolute; left: 0; bottom: -6px;
-      width: 100%; height: 1px; background: var(--gradient-hero);
-      transform: scaleX(0); transform-origin: right;
-      transition: transform 0.35s ease;
-    }
-    .nav-links a:hover::after, .nav-links a:focus-visible::after {
-      transform: scaleX(1); transform-origin: left;
-    }
-    .nav-toggle {
-      display: none; background: none; border: none; color: inherit; cursor: pointer;
-      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    @media (max-width: 900px) {
-      .nav-toggle { display: block; }
-      .nav-links {
-        position: absolute; top: 100%; left: 0; right: 0;
-        flex-direction: column; gap: 0; background: var(--bg-soft);
-        border-bottom: 1px solid var(--line); display: none;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links li { border-top: 1px solid var(--line); }
-      .nav-links a { display: block; padding: 1rem 1.5rem; }
-      .nav-links a::after { display: none; }
-    }
-
-    /* Layout */
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
-    section { padding: 6rem 0; border-top: 1px solid var(--line); position: relative; }
-    section:first-of-type { border-top: none; }
-    @media (max-width: 720px) { section { padding: 4rem 0; } }
-
-    .section-title {
-      font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.16em;
-      text-transform: uppercase; opacity: 0.55; margin-bottom: 2.5rem;
-      display: flex; align-items: baseline; gap: 1rem;
-    }
-    .section-title span {
-      background: var(--gradient-hero); background-size: 200% 200%;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700; animation: shimmer 6s ease infinite;
-    }
-
-    /* Hero */
-    .hero { padding: 7rem 0 6rem; position: relative; overflow: hidden; isolation: isolate; }
-    @media (max-width: 720px) { .hero { padding: 4.5rem 0 4rem; } }
-
-    #liquid {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      z-index: -1; filter: blur(40px) saturate(1.4); opacity: 0.75;
-      mix-blend-mode: screen; pointer-events: none;
-    }
-
-    .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-    .particle { position: absolute; border-radius: 50%; animation: floatUp linear infinite; }
-    @keyframes floatUp {
-      0% { opacity: 0; transform: translateY(0) scale(0.6); }
-      10% { opacity: 0.85; }
-      90% { opacity: 0.1; }
-      100% { opacity: 0; transform: translateY(-120vh) scale(1); }
-    }
-
-    .hero-eyebrow {
-      font-family: var(--mono); font-size: 0.75rem;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 1.5rem;
-      display: inline-flex; align-items: center; gap: 0.75rem;
-    }
-    .hero-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gradient-hero); }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 6.5vw, 4.8rem); font-weight: 700;
-      line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; margin-bottom: 1.75rem;
-    }
-    .hero h1 em {
-      font-style: normal; background: var(--gradient-hero);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; background-size: 200% 200%;
-      animation: shimmer 8s ease infinite;
-    }
-    @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-    .hero h1 .word { display: inline-block; }
-    .hero h1 .word > span {
-      display: inline-block; opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .hero h1 .word:nth-child(1) > span { animation-delay: 0.05s; }
-    .hero h1 .word:nth-child(2) > span { animation-delay: 0.15s; }
-    .hero h1 .word:nth-child(3) > span { animation-delay: 0.25s; }
-    .hero h1 .word:nth-child(4) > span { animation-delay: 0.35s; }
-    .fade-up { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    .hero-sub { max-width: 40rem; font-size: 1.1rem; line-height: 1.65; color: var(--muted); margin-bottom: 2.5rem; }
-    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-    /* Buttons */
-    .btn {
-      font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.09em;
-      text-transform: uppercase; padding: 0.95rem 1.7rem; border-radius: 999px;
-      display: inline-flex; align-items: center; gap: 0.5rem; position: relative;
-      transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.2s;
-      cursor: pointer; border: none; overflow: hidden;
-    }
-    .btn-primary {
-      background: var(--gradient-hero); background-size: 200% 200%; color: white;
-      animation: shimmer 6s ease infinite; box-shadow: 0 8px 30px -10px rgba(139,92,246,0.6);
-    }
-    .btn-primary::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
-      transform: translateX(-120%); transition: transform 0.7s ease;
-    }
-    .btn-primary:hover::before { transform: translateX(120%); }
-    .btn-primary:hover { box-shadow: 0 12px 40px -10px rgba(236,72,153,0.7); opacity: 1; }
-    .btn-ghost { border: 1px solid var(--line-strong); color: var(--fg); background: transparent; }
-    .btn-ghost:hover { border-color: var(--violet); color: var(--violet); opacity: 1; }
-
-    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.5); transform: scale(0); animation: rippleExpand 0.7s ease-out; pointer-events: none; }
-    .btn-ghost .ripple { background: rgba(139,92,246,0.5); }
-    @keyframes rippleExpand { to { transform: scale(4); opacity: 0; } }
-
-    /* Hero Stats */
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-      margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); perspective: 1000px;
-    }
-    @media (max-width: 640px) { .hero-stats { grid-template-columns: 1fr; gap: 1rem; } }
-
-    .stat-card {
-      padding: 1.25rem 1rem; border-radius: 12px;
-      background: rgba(255,255,255,0.02); border: 1px solid var(--line);
-      transition: transform 0.15s ease, border-color 0.3s, background 0.3s;
-      transform-style: preserve-3d; will-change: transform;
-    }
-    .stat-card:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.04); }
-    .stat-num {
-      font-family: var(--mono); font-size: 2rem; letter-spacing: -0.02em; line-height: 1;
-      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; transform: translateZ(20px); display: inline-block;
-    }
-    .stat-label {
-      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--muted); margin-top: 0.5rem;
-      transform: translateZ(10px); display: block;
-    }
-
-    /* About */
-    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
-    @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
-    .about-lead {
-      font-size: 1.35rem; line-height: 1.5; font-weight: 500; margin-bottom: 1.5rem;
-      background: linear-gradient(120deg, #f5f3ff 0%, #c4b5fd 100%);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .about-body p { color: var(--muted); margin-bottom: 1rem; }
-    .about-body p:last-child { margin-bottom: 0; }
-
-    /* Work */
-    .work-item {
-      border-top: 1px solid var(--line); padding: 2rem 1.5rem; margin: 0 -1.5rem;
-      border-radius: 0; transition: transform 0.35s ease, box-shadow 0.4s ease, background 0.4s ease;
-      position: relative;
-    }
-    .work-item:last-child { border-bottom: 1px solid var(--line); }
-    .work-item[open] { background: rgba(139,92,246,0.05); box-shadow: inset 3px 0 0 var(--violet); transform: translateX(6px); }
-    .work-item:hover:not([open]) { transform: translateX(6px); box-shadow: inset 3px 0 0 rgba(139,92,246,0.4); }
-    .work-item summary {
-      list-style: none; cursor: pointer; display: grid;
-      grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: baseline;
-    }
-    .work-item summary::-webkit-details-marker { display: none; }
-    .work-num {
-      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em;
-      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .work-title { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
-    .work-meta { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); white-space: nowrap; }
-    .work-item summary:hover .work-title {
-      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .work-body {
-      padding: 1.5rem 0 0.5rem 2.5rem; display: grid; gap: 1.5rem;
-      animation: slideDown 0.35s ease;
-    }
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 640px) {
-      .work-item summary { grid-template-columns: auto 1fr; }
-      .work-meta { grid-column: 1 / -1; }
-      .work-body { padding-left: 0; }
-    }
-    .work-body img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
-    .work-detail { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
-    @media (max-width: 640px) { .work-detail { grid-template-columns: 1fr; gap: 0.5rem; } }
-    .work-detail dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--violet); }
-    .work-detail dd { margin: 0; color: var(--fg); }
-
-    /* Experience */
-    .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
-    .exp-item:last-child { border-bottom: 1px solid var(--line); }
-    @media (max-width: 720px) { .exp-item { grid-template-columns: 1fr; gap: 0.75rem; } }
-    .exp-dates { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); }
-    .exp-dates::before {
-      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--gradient-hero); margin-right: 0.6rem; vertical-align: middle;
-      box-shadow: 0 0 12px rgba(139,92,246,0.7); animation: pulse 2.5s ease-in-out infinite;
-    }
-    .exp-role { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .exp-co { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-    .exp-list { list-style: none; display: grid; gap: 0.5rem; }
-    .exp-list li { padding-left: 1.25rem; position: relative; font-size: 0.95rem; color: var(--muted); }
-    .exp-list li::before {
-      content: "—"; position: absolute; left: 0;
-      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; font-weight: 700;
-    }
-
-    /* Skills */
-    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
-    @media (max-width: 720px) { .skill-groups { grid-template-columns: 1fr; gap: 2rem; } }
-    .skill-group h3 { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 1rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag {
-      font-family: var(--mono); font-size: 0.75rem; padding: 0.4rem 0.9rem;
-      border: 1px solid var(--line-strong); border-radius: 999px; letter-spacing: 0.04em;
-      transition: border-color 0.2s, color 0.2s, background 0.2s; cursor: default;
-    }
-    .tag:hover { border-color: var(--violet); color: white; background: rgba(139,92,246,0.15); }
-
-    /* Contact */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
-    .contact-lead { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1.5rem; }
-    .contact-lead em { font-style: normal; background: var(--gradient-warm); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .contact-direct { display: grid; gap: 0; margin-top: 2rem; }
-    .contact-direct a {
-      display: grid; grid-template-columns: 90px 1fr; gap: 1rem; padding: 1rem 0;
-      border-top: 1px solid var(--line); align-items: baseline;
-      transition: padding-left 0.2s, border-color 0.2s;
-    }
-    .contact-direct a:last-child { border-bottom: 1px solid var(--line); }
-    .contact-direct a:hover { padding-left: 0.5rem; border-color: var(--violet); opacity: 1; }
-    .contact-direct span:first-child { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-
-    .contact-form { display: grid; gap: 0.6rem; }
-    .contact-form label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.75rem; }
-    .contact-form input, .contact-form textarea {
-      background: transparent; color: inherit; border: 1px solid var(--line-strong);
-      border-radius: 6px; padding: 0.85rem; font: inherit; transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .contact-form input:focus, .contact-form textarea:focus {
-      outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,92,246,0.2);
-    }
-    .contact-form .btn { margin-top: 1.25rem; justify-self: start; }
-
-    /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0s); }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--line); padding: 2.5rem 0; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .footer-inner p { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
-    .footer-inner a {
-      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; font-weight: 500;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="progress" id="progress"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-
-  <header class="nav">
-    <div class="nav-inner">
-      <a href="#top" class="brand">Dubbaka Shivaprasad</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" id="navToggle">Menu</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <!-- NEW MENU ITEMS ADDED HERE -->
-        <li><a href="#" id="nav-perf">Performance Report 🔒</a></li>
-        <li><a href="#" id="nav-daily">Daily Sales Report 🔒</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <canvas id="liquid" aria-hidden="true"></canvas>
-      <div class="particles" aria-hidden="true"></div>
-      
-      <div class="wrap">
-        <p class="hero-eyebrow fade-up" style="animation-delay:0s">Sales Coordination · Reporting · O2C</p>
-        <h1>
-          <span class="word"><span>Sales</span></span>
-          <span class="word"><span>operations,</span></span>
-          <span class="word"><span><em>made</em></span></span>
-          <span class="word"><span><em>legible.</em></span></span>
-        </h1>
-        <p class="hero-sub fade-up" style="animation-delay:0.55s">
-          Nine years in building materials turning messy order data, receivables,
-          and sales pipelines into clean reporting that management can act on.
-          Currently supporting ACP product sales — panels, louvers, and baffles.
-        </p>
-        <div class="hero-ctas fade-up" style="animation-delay:0.7s">
-          <a class="btn btn-primary" href="#work">View my work</a>
-          <a class="btn btn-ghost" href="/resume.pdf" download>Download résumé</a>
-        </div>
-
-        <div class="hero-stats fade-up" style="animation-delay:0.85s">
-          <div class="stat-card" data-tilt>
-            <div class="stat-num"><span data-count="9">0</span>+</div>
-            <div class="stat-label">Years in sales ops</div>
-          </div>
-          <div class="stat-card" data-tilt>
-            <div class="stat-num">O2C</div>
-            <div class="stat-label">End-to-end support</div>
-          </div>
-          <div class="stat-card" data-tilt>
-            <div class="stat-num">MIS</div>
-            <div class="stat-label">Dashboards & reporting</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="wrap" data-stagger>
-        <h2 class="section-title reveal"><span>01</span> About</h2>
-        <div class="about-grid">
-          <div>
-            <p class="about-lead reveal">
-              I keep sales teams moving — and keep the numbers honest.
-            </p>
-          </div>
-          <div class="about-body">
-            <p class="reveal">
-              For over nine years I've worked inside the building materials sector —
-              first at Prism Johnson (RMC Readymix), where I supported sales
-              coordination and spent eighteen months in the debtor monitoring cell,
-              and now at Viva Composite Panel, supporting sales for ACP products.
-            </p>
-            <p class="reveal">
-              My work sits at the junction between sales, finance, and operations:
-              coordinating orders, chasing receivables, preparing quotations,
-              and building the dashboards and MIS reports that management uses
-              in regional business reviews.
-            </p>
-            <p class="reveal">
-              I work primarily in Excel and PowerPoint, and I'm steadily
-              building out my toolkit toward Power BI and workflow automation
-              — because clean reporting is only useful when it's fast to produce
-              and easy to trust.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section id="work">
-      <div class="wrap" data-stagger>
-        <h2 class="section-title reveal"><span>02</span> Selected Work</h2>
-
-        <details class="work-item reveal">
-          <summary>
-            <span class="work-num">01</span>
-            <span class="work-title">Sales MIS & Dashboard Reporting</span>
-            <span class="work-meta">Reporting · Excel · PowerPoint</span>
-          </summary>
-          <div class="work-body">
-            <img src="/assets/work/mis-dashboard.png" alt="Sales MIS dashboard preview" loading="lazy" onerror="this.style.display='none'">
-            <dl class="work-detail">
-              <dt>Context</dt>
-              <dd>Regional sales reviews at Prism Johnson needed a single view of order flow, sales performance, and pending documentation — assembled across multiple teams and formats.</dd>
-              <dt>What I did</dt>
-              <dd>Designed and maintained the recurring MIS pack in Excel, feeding leadership-facing PowerPoint decks with order status, sales summaries, and pending-action snapshots for each regional review.</dd>
-              <dt>Outcome</dt>
-              <dd>Standardised the reporting format across reviews, giving management one consistent view instead of reconstructed slide decks each cycle.</dd>
-            </dl>
-          </div>
-        </details>
-
-        <details class="work-item reveal">
-          <summary>
-            <span class="work-num">02</span>
-            <span class="work-title">Debtor Ageing & Collections Follow-up</span>
-            <span class="work-meta">Receivables · Ageing · Reconciliation</span>
-          </summary>
-          <div class="work-body">
-            <img src="/assets/work/debtor-ageing.png" alt="Debtor ageing report preview" loading="lazy" onerror="this.style.display='none'">
-            <dl class="work-detail">
-              <dt>Context</dt>
-              <dd>Eighteen months in the Debtor Monitoring Cell at Prism Johnson, responsible for tracking outstanding balances across customer accounts and flagging overdue receivables.</dd>
-              <dt>What I did</dt>
-              <dd>Prepared debtor ageing reports, coordinated with sales and accounts on payment discrepancies, and drove structured follow-ups on overdue accounts to keep collections visible week-on-week.</dd>
-              <dt>Outcome</dt>
-              <dd>Gave the collections team a clean, aged view of receivables — making it easier to prioritise follow-ups and surface discrepancies early.</dd>
-            </dl>
-          </div>
-        </details>
-
-        <details class="work-item reveal">
-          <summary>
-            <span class="work-num">03</span>
-            <span class="work-title">Order-to-Cash (O2C) Coordination</span>
-            <span class="work-meta">O2C · Quotations · Documentation</span>
-          </summary>
-          <div class="work-body">
-            <img src="/assets/work/o2c-flow.png" alt="Order-to-cash flow preview" loading="lazy" onerror="this.style.display='none'">
-            <dl class="work-detail">
-              <dt>Context</dt>
-              <dd>Sales coordination at Prism Johnson required tight handoffs between sales, operations, and finance — from initial quotation through to order confirmation and payment.</dd>
-              <dt>What I did</dt>
-              <dd>Coordinated sales order documentation, quotations, pricing updates, and customer follow-ups, while keeping sales teams and internal departments aligned on status and open issues.</dd>
-              <dt>Outcome</dt>
-              <dd>Reduced friction at handoff points — keeping order flow visible and moving, and resolving informational gaps between teams before they became escalations.</dd>
-            </dl>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="wrap" data-stagger>
-        <h2 class="section-title reveal"><span>03</span> Experience</h2>
-
-        <div class="exp-item reveal">
-          <div class="exp-dates">Jul 2026 — Present</div>
-          <div>
-            <h3 class="exp-role">Sales Coordinator</h3>
-            <p class="exp-co">Viva Composite Panel Pvt. Ltd. · Hyderabad</p>
-            <ul class="exp-list">
-              <li>Coordinate daily sales activities, customer requirements, quotations, and internal follow-ups.</li>
-              <li>Prepare sales dashboards and performance reports for management presentations.</li>
-              <li>Support customer enquiries for ACP panels, louvers, baffles, finishes, and specifications.</li>
-              <li>Handle sales documentation, sample coordination, and cross-team communication.</li>
-              <li>Provide supporting assistance for attendance coordination and office administration.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-item reveal">
-          <div class="exp-dates">Apr 2017 — Apr 2026</div>
-          <div>
-            <h3 class="exp-role">Sales Coordinator</h3>
-            <p class="exp-co">Prism Johnson Limited — RMC Readymix · Hyderabad</p>
-            <ul class="exp-list">
-              <li>Supported Order-to-Cash activities including order coordination, sales documentation, debtor monitoring, and payment follow-ups.</li>
-              <li>Handled order documentation, quotations, pricing updates, and customer requirement follow-ups.</li>
-              <li>Prepared sales performance reports and management presentations for regional business reviews.</li>
-              <li>Coordinated with sales teams and internal departments for timely information flow and issue resolution.</li>
-            </ul>
-            <ul class="exp-list" style="margin-top: 1rem;">
-              <li><strong style="color: var(--fg);">Debtor Monitoring Cell (1.5 years):</strong> monitored outstanding balances, prepared ageing and outstanding reports, and coordinated payment discrepancy resolution across teams.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="wrap" data-stagger>
-        <h2 class="section-title reveal"><span>04</span> Skills & Tools</h2>
-        <div class="skill-groups">
-          <div class="skill-group reveal">
-            <h3>Core Competencies</h3>
-            <div class="tags">
-              <span class="tag">Sales Coordination</span>
-              <span class="tag">O2C Support</span>
-              <span class="tag">Debtor Monitoring</span>
-              <span class="tag">Ageing Reports</span>
-              <span class="tag">Sales Documentation</span>
-              <span class="tag">Quotations & Pricing</span>
-              <span class="tag">MIS & Dashboards</span>
-              <span class="tag">Payment Follow-ups</span>
-              <span class="tag">Cross-functional Coordination</span>
-            </div>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Tools & Education</h3>
-            <div class="tags">
-              <span class="tag">MS Excel</span>
-              <span class="tag">PowerPoint</span>
-              <span class="tag">Word</span>
-              <span class="tag">Outlook</span>
-              <span class="tag">B.Com (Computers)</span>
-              <span class="tag">Osmania University</span>
-            </div>
-            <h3 style="margin-top: 2rem;">Languages</h3>
-            <div class="tags">
-              <span class="tag">Telugu</span>
-              <span class="tag">Hindi</span>
-              <span class="tag">English</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="wrap" data-stagger>
-        <h2 class="section-title reveal"><span>05</span> Get in touch</h2>
-        <div class="contact-grid">
-          <div>
-            <p class="contact-lead reveal">
-              Open to conversations about <em>sales operations, reporting roles,
-              and O2C support.</em>
-            </p>
-            <div class="contact-direct">
-              <a href="mailto:shiva@dubbaka.in" class="reveal">
-                <span>Email</span><span>shiva@dubbaka.in</span>
-              </a>
-              <a href="tel:+918985935760" class="reveal">
-                <span>Phone</span><span>+91 89859 35760</span>
-              </a>
-              <a href="https://www.linkedin.com/in/shiva-prasad-dubbaka-94174b299" rel="me noopener" target="_blank" class="reveal">
-                <span>LinkedIn</span><span>linkedin.com/in/shiva-prasad-dubbaka ↗</span>
-              </a>
-              <a href="/resume.pdf" download class="reveal">
-                <span>Résumé</span><span>Download PDF ↓</span>
-              </a>
-            </div>
-          </div>
-
-          <form class="contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" required autocomplete="name">
-
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" required autocomplete="email">
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-
-            <button class="btn btn-primary" type="submit">Send message</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <p>© <span id="year"></span> Dubbaka Shivaprasad · Hyderabad, India</p>
-      <p>
-        <a href="https://www.linkedin.com/in/shiva-prasad-dubbaka-94174b299" rel="me noopener" target="_blank">LinkedIn ↗</a>
-        · Built with plain HTML · Hosted on GitHub Pages
-      </p>
-    </div>
-  </footer>
-
-  <script>
-    // ---------- progress bar ----------
-    const progress = document.getElementById('progress');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-      progress.style.width = scrolled + '%';
-    }, { passive: true });
-
-    // ---------- mobile nav ----------
-    const toggle = document.getElementById('navToggle');
-    const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => {
-      const open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-      toggle.textContent = open ? 'Close' : 'Menu';
-    });
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      links.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = 'Menu';
-    }));
-
-    // ---------- PASSWORD PROTECTED DASHBOARD ROUTING ----------
-    const PASS_KEY = "6393"; // Your secret key
-
-    document.getElementById('nav-perf').addEventListener('click', (e) => {
-      e.preventDefault();
-      const key = prompt("🔒 Enter access key for the Performance Report:");
-      if (key === PASS_KEY) {
-        window.location.href = "dashboard.html";
-      } else if (key !== null) {
-        alert("❌ Incorrect key. Access denied.");
-      }
-    });
-
-    document.getElementById('nav-daily').addEventListener('click', (e) => {
-      e.preventDefault();
-      const key = prompt("🔒 Enter access key for the Daily Sales Report:");
-      if (key === PASS_KEY) {
-        alert("🚧 Daily Sales Report is under construction. Redirecting to Performance Report.");
-        window.location.href = "dashboard.html";
-      } else if (key !== null) {
-        alert("❌ Incorrect key. Access denied.");
-      }
-    });
-
-    // ---------- date / year ----------
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // ---------- reduced motion check ----------
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ---------- cursor glow ----------
-    (function cursorGlow() {
-      if (reduced || !matchMedia('(hover: hover)').matches) return;
-      const glow = document.getElementById('cursorGlow');
-      if (!glow) return;
-      let tx = -500, ty = -500, cx = -500, cy = -500;
-      document.addEventListener('mousemove', (e) => {
-        tx = e.clientX; ty = e.clientY;
-      }, { passive: true });
-      (function loop() {
-        cx += (tx - cx) * 0.12;
-        cy += (ty - cy) * 0.12;
-        glow.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-        requestAnimationFrame(loop);
-      })();
-    })();
-
-    // ---------- floating particles ----------
-    (function spawnParticles() {
-      if (reduced) return;
-      const host = document.querySelector('.particles');
-      if (!host) return;
-      const colors = [
-        'rgba(139,92,246,0.85)', 'rgba(236,72,153,0.85)',
-        'rgba(6,182,212,0.85)', 'rgba(245,158,11,0.75)'
-      ];
-      for (let i = 0; i < 28; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        p.style.left = Math.random() * 100 + '%';
-        p.style.top = (40 + Math.random() * 60) + '%';
-        const size = 2 + Math.random() * 5;
-        p.style.width = p.style.height = size + 'px';
-        p.style.background = colors[Math.floor(Math.random() * colors.length)];
-        p.style.animationDelay = (Math.random() * 10) + 's';
-        p.style.animationDuration = (8 + Math.random() * 8) + 's';
-        host.appendChild(p);
-      }
-    })();
-
-    // ---------- countup ----------
-    function animateCount(el, target, duration = 1500) {
-      const start = performance.now();
-      function tick(now) {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.floor(eased * target);
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(tick);
-    }
-    setTimeout(() => {
-      document.querySelectorAll('[data-count]').forEach(el => {
-        animateCount(el, parseInt(el.dataset.count, 10));
-      });
-    }, 1200);
-
-    // ---------- stagger delays & scroll reveal ----------
-    document.querySelectorAll('[data-stagger]').forEach(group => {
-      group.querySelectorAll('.reveal').forEach((el, i) => {
-        el.style.setProperty('--d', (i * 0.06) + 's');
-      });
-    });
-
-    if (!reduced) {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-    }
-
-    // ---------- 3D tilt on stat cards ----------
-    if (!reduced && window.matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('[data-tilt]').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `rotateX(${y * -10}deg) rotateY(${x * 10}deg) translateY(-4px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      });
-    }
-
-    // ---------- magnetic buttons & ripple ----------
-    if (!reduced && matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const r = btn.getBoundingClientRect();
-          const x = (e.clientX - r.left - r.width / 2) * 0.25;
-          const y = (e.clientY - r.top - r.height / 2) * 0.35;
-          btn.style.transform = `translate(${x}px, ${y}px)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = '';
-        });
-      });
-    }
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const r = btn.getBoundingClientRect();
-        const size = Math.max(r.width, r.height) * 1.2;
-        const span = document.createElement('span');
-        span.className = 'ripple';
-        span.style.width = span.style.height = size + 'px';
-        span.style.left = (e.clientX - r.left - size / 2) + 'px';
-        span.style.top  = (e.clientY - r.top  - size / 2) + 'px';
-        btn.appendChild(span);
-        setTimeout(() => span.remove(), 700);
-      });
-    });
-
-    // ---------- liquid canvas ----------
-    (function liquid() {
-      const canvas = document.getElementById('liquid');
-      if (!canvas) return;
-      if (reduced) return;
-
-      const ctx = canvas.getContext('2d');
-      let W = 0, H = 0, dpr = 1, rafId = null, active = true;
-
-      const blobs = [
-        { x: 0.18, y: 0.35, r: 0.34, color: 'rgba(139,92,246,0.85)', fx: 0.00032, fy: 0.00041, ax: 0.18, ay: 0.14, phase: 0.0 },
-        { x: 0.72, y: 0.42, r: 0.38, color: 'rgba(236,72,153,0.75)', fx: 0.00038, fy: 0.00029, ax: 0.16, ay: 0.20, phase: 1.7 },
-        { x: 0.55, y: 0.72, r: 0.30, color: 'rgba(6,182,212,0.68)', fx: 0.00027, fy: 0.00036, ax: 0.22, ay: 0.15, phase: 3.2 },
-        { x: 0.30, y: 0.62, r: 0.26, color: 'rgba(245,158,11,0.55)', fx: 0.00033, fy: 0.00044, ax: 0.14, ay: 0.18, phase: 4.9 },
-        { x: 0.85, y: 0.75, r: 0.28, color: 'rgba(99,102,241,0.6)', fx: 0.00041, fy: 0.00031, ax: 0.19, ay: 0.12, phase: 2.4 }
-      ];
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = canvas.width  = Math.floor(canvas.clientWidth  * dpr);
-        H = canvas.height = Math.floor(canvas.clientHeight * dpr);
-      }
-
-      function draw(t) {
-        ctx.clearRect(0, 0, W, H);
-        ctx.globalCompositeOperation = 'lighter';
-        const minDim = Math.min(W, H);
-
-        for (const b of blobs) {
-          const cx = (b.x + Math.sin(t * b.fx + b.phase) * b.ax) * W;
-          const cy = (b.y + Math.cos(t * b.fy + b.phase * 1.3) * b.ay) * H;
-          const radius = b.r * minDim * (1 + Math.sin(t * 0.0004 + b.phase) * 0.18);
-
-          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-          grad.addColorStop(0, b.color);
-          grad.addColorStop(0.55, b.color.replace(/[\d.]+\)$/, '0.25)'));
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      function loop(t) {
-        if (!active) return;
-        draw(t);
-        rafId = requestAnimationFrame(loop);
-      }
-
-      resize();
-      window.addEventListener('resize', resize);
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { active = false; if (rafId) cancelAnimationFrame(rafId); }
-        else { active = true; rafId = requestAnimationFrame(loop); }
-      });
-      rafId = requestAnimationFrame(loop);
-    })();
-  </script>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f9;--card:#fff;--tx:#14213d;--mu:#667085;--bd:#e3e7ee;--ac:#1d4ed8;--ac2:#0f766e;--neg:#c2410c;--hd:#0b1f4d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1220;--card:#161d30;--tx:#e8ecf6;--mu:#9aa5bd;--bd:#27314a;--ac:#6b9bff;--ac2:#34d3b4;--neg:#fb923c;--hd:#0a1330}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1220;--card:#161d30;--tx:#e8ecf6;--mu:#9aa5bd;--bd:#27314a;--ac:#6b9bff;--ac2:#34d3b4;--neg:#fb923c;--hd:#0a1330}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 Arial,Helvetica,sans-serif}
+header{background:var(--hd);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{margin:0;font-size:20px}header small{color:#b8c4e6}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:6px;padding:6px 12px}
+.wrap{max-width:1500px;margin:0 auto;padding:16px}
+.filters{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;position:sticky;top:0;z-index:20}
+.f{display:flex;flex-direction:column;gap:3px;min-width:130px;position:relative}.f label{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.f input,.f summary{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:6px;padding:6px 8px;font:inherit;list-style:none;cursor:pointer;min-height:32px}
+.f details[open] .box{display:block}.box{display:none;position:absolute;top:100%;left:0;z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;min-width:210px;max-height:260px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.box label{display:flex;gap:6px;align-items:center;text-transform:none;font-size:13px;color:var(--tx);padding:3px 0;letter-spacing:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;border-top:3px solid var(--ac)}
+.k .l{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.k .v{font-size:24px;font-weight:700;margin:4px 0}.k .s{font-size:12px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;grid-column:span 6;min-width:0}.c.w{grid-column:span 12}.c.t{grid-column:span 4}
+.c h3{margin:0 0 8px;font-size:14px}.c h3 span{font-weight:400;color:var(--mu);font-size:12px}
+.cv{position:relative;height:290px}.cv.tall{height:340px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-size:11px;text-transform:uppercase;cursor:pointer;position:sticky;top:0;background:var(--card)}tr.tot td{font-weight:700;border-top:2px solid var(--bd)}
+.bar{display:inline-block;height:6px;background:var(--ac);border-radius:3px;vertical-align:middle;margin-left:6px}
+.neg{color:var(--neg)}.srch{width:100%;margin-bottom:6px}#msg{min-height:16px}.note{font-size:12px;color:var(--mu);margin:14px 0}
+@media(max-width:900px){.c,.c.t{grid-column:span 12}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="fx">
+:root:root:not([data-theme="light"]),:root[data-theme="dark"]:root{color-scheme:dark;--bg:#050a18;--card:#0b1327;--tx:#e8f3ff;--mu:#8195bd;--bd:rgba(0,229,255,.14);--ac:#00e5ff;--ac2:#a855f7;--neg:#ff5c8a;--hd:#050a18;--glass:rgba(12,20,40,.66);--glow:0 0 22px rgba(0,229,255,.14)}
+:root[data-theme="light"]:root{color-scheme:light;--bg:#eef2fb;--card:#fff;--tx:#0f1b3d;--mu:#5b6b8f;--bd:#d9e0f0;--ac:#2563eb;--ac2:#7c3aed;--neg:#e11d48;--hd:#0b1f4d;--glass:rgba(255,255,255,.85);--glow:0 4px 18px rgba(37,99,235,.10)}
+*{scrollbar-width:thin;scrollbar-color:var(--ac2) transparent}
+body{font-family:'Rajdhani','Segoe UI',Arial,sans-serif;font-size:15px;background:radial-gradient(900px 480px at 8% -8%,rgba(0,229,255,.13),transparent 60%),radial-gradient(800px 460px at 100% 0,rgba(168,85,247,.15),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-theme="light"] body{background:radial-gradient(900px 480px at 8% -8%,rgba(37,99,235,.10),transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);background-size:46px 46px}
+:root[data-theme="light"] body::before{display:none}
+header,.wrap{position:relative;z-index:1}
+header{background:linear-gradient(120deg,rgba(0,229,255,.12),rgba(168,85,247,.18)),var(--hd);border-bottom:1px solid var(--bd);box-shadow:0 6px 30px rgba(0,0,0,.3)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#a855f7,transparent);background-size:200% 100%;animation:sweep 5s linear infinite}
+header h1{font-family:'Orbitron','Segoe UI',Arial,sans-serif;font-size:19px;letter-spacing:.09em;text-transform:uppercase;background:linear-gradient(90deg,#fff,#7df3ff 55%,#d3a8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+header small{letter-spacing:.06em}
+#cnt::before{content:"\25CF  LIVE   ";color:#22d3a0;letter-spacing:.12em;text-shadow:0 0 8px #22d3a0;animation:blink 1.8s infinite}
+button{font-family:inherit;font-size:14px;border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.06);color:var(--tx);transition:.2s}
+button:hover{box-shadow:0 0 14px rgba(0,229,255,.4);border-color:var(--ac);transform:translateY(-1px)}
+header button{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.filters,.c,.k{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.05)}
+.c,.k{transition:.25s}
+.c:hover,.k:hover{border-color:var(--ac);box-shadow:0 0 26px rgba(0,229,255,.2),inset 0 1px 0 rgba(255,255,255,.07)}
+.k{position:relative;overflow:hidden;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.k::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.k:nth-child(2){animation-delay:.05s}.k:nth-child(3){animation-delay:.1s}.k:nth-child(4){animation-delay:.15s}.k:nth-child(5){animation-delay:.2s}.k:nth-child(6){animation-delay:.25s}.k:nth-child(7){animation-delay:.3s}.k:nth-child(8){animation-delay:.35s}
+.k .l{font-size:12px;letter-spacing:.14em;color:var(--mu)}
+.k .v{font-family:'Orbitron','Segoe UI',Arial,sans-serif;font-size:19px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow-wrap:anywhere}
+.k .v.neg{background:none;-webkit-text-fill-color:var(--neg);color:var(--neg)}
+.k .s{font-size:13px}
+.c h3{font-family:'Orbitron','Segoe UI',Arial,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.c h3::before{content:"";width:3px;height:14px;background:linear-gradient(var(--ac),var(--ac2));border-radius:2px;align-self:center;box-shadow:0 0 8px var(--ac)}
+.c h3 span{font-family:'Rajdhani','Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:0;font-size:13px}
+.f label{letter-spacing:.1em}
+.f input,.f summary{background:rgba(0,229,255,.05);border-color:var(--bd)}
+.f input:focus,.f summary:hover{border-color:var(--ac);box-shadow:0 0 10px rgba(0,229,255,.3);outline:none}
+table{font-size:14px}th{color:var(--ac);letter-spacing:.08em;background:var(--card)}
+tbody tr:hover td{background:rgba(0,229,255,.07)}
+tr.tot td{border-top:2px solid var(--ac);color:var(--ac)}
+.bar{background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 0 8px var(--ac)}
+@keyframes sweep{to{background-position:200% 0}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<style id="mob">
+#ftog{display:none;width:100%;margin-bottom:10px;padding:11px 14px;font-size:14px;text-align:left;letter-spacing:.06em}
+@media(max-width:760px){
+header{padding:12px 14px}header h1{font-size:14px;letter-spacing:.05em}header small{font-size:11px}
+header>div:last-child{width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+header button{flex:1 1 auto;padding:9px 10px}#cnt{width:100%;margin:0 0 2px!important}
+.wrap{padding:10px}#ftog{display:block}
+.filters{display:none;position:static;backdrop-filter:none;-webkit-backdrop-filter:none;gap:8px}
+.filters.open{display:grid;grid-template-columns:1fr 1fr}
+.f{min-width:0}.f input,.f summary{min-height:44px;font-size:16px;display:flex;align-items:center}
+.box{position:fixed;left:10px;right:10px;bottom:10px;top:auto;max-height:62vh;min-width:0;z-index:100;box-shadow:0 -10px 40px rgba(0,0,0,.55)}
+.box label{padding:8px 0;font-size:15px}
+.kpis{grid-template-columns:1fr 1fr;gap:8px}.k{padding:10px}.k .v{font-size:15px}.k .l{font-size:10px}.k .s{font-size:11px}
+.grid{gap:10px}.c{padding:10px}.cv{height:240px}.cv.tall{height:300px}
+.c h3{font-size:11px}.c h3 span{font-size:12px;flex-basis:100%}
+th,td{padding:6px;font-size:12px}.note{font-size:11px}
+}
+</style>
+<style id="d3">body.v3 .cv{height:400px}body.v3 .cv.tall{height:470px}@media(max-width:760px){body.v3 .cv{height:330px}body.v3 .cv.tall{height:390px}}</style>
+<style id="desk">
+@media(min-width:1200px){
+.wrap{max-width:1880px;padding:20px 32px}
+header{padding:18px 32px}header h1{font-size:22px}
+.filters{padding:14px 16px;gap:12px}.f{min-width:150px;flex:1 1 150px}
+.kpis{grid-template-columns:repeat(8,1fr);gap:14px;margin:18px 0}
+.k{padding:16px}.k .v{font-size:22px}
+.grid{gap:16px}
+.c{grid-column:span 4;padding:18px}.c.t{grid-column:span 4}.c.w{grid-column:span 12}
+.cv{height:330px}.cv.tall{height:390px}
+table{font-size:14px}th,td{padding:8px 10px}
+}
+@media(min-width:1700px){.cv{height:360px}.cv.tall{height:430px}.k .v{font-size:24px}}
+</style>
+</head><body>
+<header><div><h1 id="ttl">Sales Performance Dashboard</h1><small>Value = NetAfterDisc (INR) &nbsp;|&nbsp; Quantity = QtyNos</small></div>
+<div><span id="cnt" style="margin-right:10px;color:#b8c4e6"></span><input type="file" id="up" accept=".xlsx,.xls,.xlsm" multiple hidden><button id="upb">Upload month file(s)</button> <button id="rst">Reset filters</button> <button id="dv" style="display:none">Desktop view</button> <button id="v3">3D view: off</button> <button id="rot" style="display:none">Auto-rotate: off</button> <button id="rv" style="display:none">Reset 3D view</button> <button id="th">Theme</button></div></header>
+<div class="wrap">
+<div class="note" id="msg"></div>
+<div id="files" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
+<button id="ftog"></button>
+<div class="filters" id="fl"></div>
+<div class="kpis" id="kp"></div>
+<div class="note" id="h3d" style="margin-top:0;display:none">3D view: drag to rotate, scroll or pinch to zoom, click a column to filter. On a phone, scroll the page by touching outside the charts. Switch 3D view off for the standard charts.</div>
+<div class="grid">
+<div class="c w"><h3>Day-wise sales <span>Each bar = sales amount (₹) for one billing day; hover to see invoices and quantity</span></h3><div class="cv"><canvas id="ch_day"></canvas><div id="ch_day_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c w"><h3>Month-wise sales <span>Each bar = sales amount (₹) for one month; click a month to filter</span></h3><div class="cv" style="height:240px"><canvas id="ch_mo"></canvas><div id="ch_mo_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c t"><h3>State share <span>click to filter</span></h3><div class="cv"><canvas id="ch_rg"></canvas><div id="ch_rg_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c t"><h3>Branch <span>click to filter</span></h3><div class="cv"><canvas id="ch_br"></canvas><div id="ch_br_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c t"><h3>Sale type <span>click to filter</span></h3><div class="cv"><canvas id="ch_st"></canvas><div id="ch_st_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c"><h3>Customer group <span>click to filter</span></h3><div class="cv"><canvas id="ch_gp"></canvas><div id="ch_gp_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c"><h3>Item group <span>click to filter</span></h3><div class="cv"><canvas id="ch_ig"></canvas><div id="ch_ig_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c"><h3>Main series <span>click to filter</span></h3><div class="cv"><canvas id="ch_sr"></canvas><div id="ch_sr_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c"><h3>Top 10 sub groups by quantity <span>click to filter</span></h3><div class="cv"><canvas id="ch_sg"></canvas><div id="ch_sg_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c"><h3>Sales employee / channel <span>click to filter</span></h3><div class="cv tall"><canvas id="ch_em"></canvas><div id="ch_em_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c"><h3>Top 10 customers <span>net sales</span></h3><div class="cv tall"><canvas id="ch_cu"></canvas><div id="ch_cu_3d" style="display:none;width:100%;height:100%"></div></div></div>
+<div class="c w"><h3>Sales employee / channel detail</h3><div class="tbl" id="t_em"></div></div>
+<div class="c w"><h3>Sales employee &times; month comparison <select id="mm" onchange="render()" style="margin-left:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:3px 6px;font:inherit"><option value="v">Net sales (INR)</option><option value="q">Quantity (Nos)</option></select> <span>every month loaded, side by side; Change = latest month vs the month before it</span></h3><div class="cv tall"><canvas id="ch_em_mo"></canvas><div id="ch_em_mo_3d" style="display:none;width:100%;height:100%"></div></div><div class="tbl" id="t_emm" style="margin-top:12px"></div></div>
+<div class="c w"><h3>Top 25 customers detail</h3><div class="tbl" id="t_cu"></div></div>
+<div class="c w"><h3>Loaded files &amp; reconciliation <span>all loaded data by source file and month (not affected by filters); compare with your Excel totals</span></h3><div class="tbl" id="t_src"></div></div>
+<div class="c w"><h3>Line-level data <span id="ln_n"></span></h3><div class="tbl" id="t_ln" style="max-height:480px;overflow:auto"></div></div>
+<div class="c w"><h3>State &times; sale type matrix <span>net sales, INR</span></h3><div class="tbl" id="t_mx"></div></div>
+</div>
+<p class="note">Notes: NetAfterDisc is recorded once per document in the source export (on one line of each invoice or credit note), so totals by date, state, branch, customer, sale type and employee are exact; item-group, series and sub-group value splits assign the whole document value to the line that carries it. Quantity (QtyNos) is line-level and exact on every dimension. Credit notes carry negative values and are netted in Net Sales. Series labels 5STAR/6 Star were standardised to 5Star/6Star.</p>
+</div>
+<script>
+const BASE=[];let D=[],UP=[],DB=null,CAN=true,FL=[];
+const F={d0:'',d1:'',s:{}};const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const DIMS=[['Month',14],['Customer',9],['State',2],['Branch',1],['Sale type',3],['Customer group',4],['Sales employee',5],['Item group',6],['Series',7],['Sub group',8],['Document',11]];
+const lab=v=>v===1?'Credit note':v===0?'Invoice':/^\d{4}-\d\d$/.test(v)?MON[+v.slice(5)-1]+' '+v.slice(0,4):v;
+const uniq=i=>[...new Set(D.map(r=>r[i]))].sort((a,b)=>String(a).localeCompare(String(b)));
+
+const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:0});
+const cr=n=>{const a=Math.abs(n),s=n<0?'-':'';return a>=1e7?s+'\u20B9'+(a/1e7).toFixed(2)+' Cr':a>=1e5?s+'\u20B9'+(a/1e5).toFixed(2)+' L':s+'\u20B9'+fmt(a)};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const PAL=['#00e5ff','#a855f7','#22d3a0','#ff5c8a','#fbbf24','#60a5fa','#f97316','#84cc16','#e879f9','#38bdf8'];
+const GR=ctx=>{const a=ctx.chart.chartArea;if(!a)return css('--ac');const g=ctx.chart.ctx.createLinearGradient(0,a.bottom,0,a.top);g.addColorStop(0,css('--ac2'));g.addColorStop(1,css('--ac'));return g};
+try{Chart.defaults.font.family="'Rajdhani','Segoe UI',Arial,sans-serif";Chart.defaults.font.size=12}catch(e){}
+const fl=document.getElementById('fl');let dates=[];
+function build(){dates=uniq(0);
+fl.innerHTML=`<div class="f"><label>From</label><input type="date" id="d0" min="${dates[0]||''}" max="${dates.at(-1)||''}" value="${F.d0}"></div><div class="f"><label>To</label><input type="date" id="d1" min="${dates[0]||''}" max="${dates.at(-1)||''}" value="${F.d1}"></div>`+
+DIMS.map(([n,i])=>`<div class="f"><label>${n}</label><details data-i="${i}"><summary id="sm${i}">All</summary><div class="box">${i===9?'<input class="srch" placeholder="Search customer name...">':''}${uniq(i).map(v=>`<label data-t="${esc(String(lab(v)).toLowerCase())}"><input type="checkbox" value="${esc(v)}" data-i="${i}"> ${esc(lab(v))}</label>`).join('')}</div></details></div>`).join('')}
+function sync(){DIMS.forEach(([n,i])=>{const s=F.s[i]||new Set();document.querySelectorAll(`input[data-i="${i}"]`).forEach(c=>c.checked=s.has(c.value));const f=[...s][0];document.getElementById('sm'+i).textContent=s.size?(s.size===1?lab(f==='1'||f==='0'?+f:f):s.size+' selected'):'All'})}
+fl.addEventListener('change',e=>{const t=e.target;if(t.id==='d0')F.d0=t.value;else if(t.id==='d1')F.d1=t.value;else if(t.dataset.i){const i=t.dataset.i;F.s[i]=F.s[i]||new Set();t.checked?F.s[i].add(t.value):F.s[i].delete(t.value)}render()});
+fl.addEventListener('input',e=>{if(e.target.classList.contains('srch')){const q=e.target.value.toLowerCase();e.target.closest('.box').querySelectorAll('label').forEach(l=>l.style.display=l.dataset.t.includes(q)?'':'none')}});
+function merge(){BASE.forEach(r=>r[15]='Oct_Sales_.xlsx (built in)');const inv=new Set(UP.map(r=>r[10]));D=BASE.filter(r=>!inv.has(r[10])).concat(UP);D.forEach(r=>{r[14]=r[0].slice(0,7);r[2]=STN(r[2])})}
+function STN(v){const t=String(v||'').trim();return t==='AP'?'Andhra Pradesh':t}
+const NEED=['Posting Date','NetAfterDisc','QtyNos','Invoice Number'];
+const dstr=v=>{if(v instanceof Date){const x=new Date(v.getTime()+432e5);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];const n=String(v||'').match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);return n?n[3]+'-'+n[2].padStart(2,'0')+'-'+n[1].padStart(2,'0'):''};
+function toRows(js){if(!js.length||NEED.some(k=>!(k in js[0])))return null;return js.filter(o=>o['Invoice Number']&&dstr(o['Posting Date'])).map(o=>{let sr=String(o['Main Series']||'Others').trim();sr=sr.replace(/^5STAR$/i,'5Star').replace(/^6\s*Star$/i,'6Star').replace(/^7\s*Star$/i,'7Star');return[dstr(o['Posting Date']),o['Branch Name']||'',STN(o['Region']||''),o['SALETYPE']||'',o['Group Name']||'',o['Sales Employee Name']||'',o['Item Group']||'',sr,o['Sub Group']||'',o['BP Name']||'',String(o['Invoice Number']),o['DN/CN']==='A/R Credit Note'?1:0,Math.round(+o['QtyNos']||0),Math.round((+o['NetAfterDisc']||0)*100)/100]})}
+function save(){}
+function say(t){document.getElementById('msg').textContent=t}
+function refresh(){merge();build();render();chips()}
+document.getElementById('upb').onclick=()=>document.getElementById('up').click();
+function mkRef(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return n.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,60)+'-'+h.toString(36)}
+function chunks(rows){const o=[];let c=[],l=0;for(const r of rows){const k=JSON.stringify(r).length+1;if(l+k>140000&&c.length){o.push(c);c=[];l=0}c.push(r);l+=k}if(c.length)o.push(c);return o}
+async function dropFile(n){const q=await DB.collection('sales_files').where('file','==',n).get();for(const d of q.docs)await DB.collection('sales_files').doc(d.id).delete()}
+async function saveFile(n,rows){await dropFile(n);const b=mkRef(n),at=Date.now(),ch=chunks(rows);for(let i=0;i<ch.length;i++)await DB.collection('sales_files').doc(b+'_'+i).set({file:n,part:i,parts:ch.length,at:at,rows:JSON.stringify(ch[i])})}
+function assemble(docs){const by=new Map();docs.forEach(d=>{const f=by.get(d.file)||{at:0,p:[]};f.at=Math.max(f.at,d.at||0);f.p.push(d);by.set(d.file,f)});
+const ord=[...by.entries()].sort((a,b)=>a[1].at-b[1].at),win=new Map(),rb=new Map();FL=[];
+ord.forEach(([n,f])=>{const rows=f.p.slice().sort((a,b)=>a.part-b.part).flatMap(p=>{try{return JSON.parse(p.rows)}catch(e){return[]}});rb.set(n,rows);rows.forEach(r=>win.set(r[10],n));FL.push({name:n,lines:rows.length})});
+UP=[];rb.forEach((rows,n)=>rows.forEach(r=>{if(win.get(r[10])===n){r[15]=n;UP.push(r)}}))}
+function applyCan(){document.getElementById('upb').style.display=CAN?'':'none';chips()}
+document.getElementById('up').addEventListener('change',async e=>{const out=[];for(const f of e.target.files){try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});let rows=null,used='',ign=[];for(const n of wb.SheetNames){const r=toRows(XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:null}));if(r&&r.length){if(!rows||r.length>rows.length){if(rows)ign.push(n===used?'':used);rows=r;used=n}else ign.push(n)}}
+if(!rows){out.push(f.name+': skipped (needs columns Posting Date, Invoice Number, QtyNos, NetAfterDisc)');continue}
+if(DB){say('Saving '+f.name+' for all devices...');await saveFile(f.name,rows)}else{rows.forEach(r=>r[15]=f.name);const inv=new Set(rows.map(r=>r[10]));UP=UP.filter(r=>!inv.has(r[10])).concat(rows)}
+const ms=[...new Set(rows.map(r=>r[0].slice(0,7)))].map(lab).join(', ');out.push(f.name+': '+rows.length+' lines loaded from sheet '+used+' ('+ms+')'+(ign.length?'; other sheet(s) with the same columns ignored to avoid double counting: '+ign.join(', '):''))}catch(x){out.push(f.name+': could not be saved'+(x&&x.code?' ('+x.code+')':''))}}
+e.target.value='';F.d0=F.d1='';F.s={};if(!DB)refresh();say(out.join(' | ')+(DB?' | Saved: it now shows on all your devices.':' | Invoices already present were replaced, not double counted.'))});
+function chips(){const fl=DB?FL:[...new Set(UP.map(r=>r[15]||''))].map(n=>({name:n,lines:UP.filter(r=>(r[15]||'')===n).length}));document.getElementById('files').innerHTML=fl.length?'<span style="color:var(--mu);font-size:12px;align-self:center">Loaded files:</span>'+fl.map(f=>`<span style="display:inline-flex;gap:6px;align-items:center;border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:3px 6px 3px 12px;font-size:12px">${esc(f.name||'earlier upload')} (${fmt(f.lines)} lines)${CAN?`<button data-rm="${esc(f.name)}" title="Remove this file" style="border-radius:50%;padding:0 7px">&times;</button>`:''}</span>`).join(''):''}
+document.getElementById('files').addEventListener('click',async e=>{const b=e.target.closest('button[data-rm]');if(!b)return;const f=b.dataset.rm;F.d0=F.d1='';F.s={};if(DB){try{say('Removing '+f+'...');await dropFile(f);say(f+' removed from all devices. Other files are unchanged.')}catch(x){say('Could not remove the file'+(x&&x.code?' ('+x.code+')':'')+'.')}}else{UP=UP.filter(r=>(r[15]||'')!==f);refresh();say((f||'Earlier upload')+' removed. Other files are unchanged.')}});
+document.getElementById('ftog').onclick=()=>document.getElementById('fl').classList.toggle('open');
+document.addEventListener('click',e=>{if(!e.target.closest('details'))document.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'))});
+document.getElementById('rst').onclick=()=>{F.d0=F.d1='';F.s={};build();render()};
+document.getElementById('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';render()};
+function sel(){return D.filter(r=>{if(F.d0&&r[0]<F.d0)return false;if(F.d1&&r[0]>F.d1)return false;for(const i in F.s){const s=F.s[i];if(s.size&&!s.has(String(r[i])))return false}return true})}
+function agg(rows,i,key){const m=new Map();rows.forEach(r=>{const k=key?key(r):r[i];const o=m.get(k)||{v:0,q:0,inv:new Set()};o.v+=r[13];o.q+=r[12];o.inv.add(r[10]);m.set(k,o)});return m}
+const CH={};
+function chart(id,type,cfg){const old=CH[id];if(old)old.destroy();CH[id]=new Chart(document.getElementById(id),cfg(type))}
+const tc=()=>({color:css('--mu')});
+function dimChart(id,i,rows,o={}){let a=[...agg(rows,i).entries()].sort((x,y)=>(o.byq?y[1].q-x[1].q:y[1].v-x[1].v));if(o.top)a=a.slice(0,o.top);
+const L=a.map(x=>lab(x[0])),V=a.map(x=>o.byq?x[1].q:Math.round(x[1].v));const pie=o.pie;
+chart(id,0,()=>({type:pie?'doughnut':'bar',data:{labels:L,datasets:[{data:V,backgroundColor:pie?PAL:GR,borderColor:css('--card'),borderRadius:pie?0:4}]},
+options:{responsive:true,maintainAspectRatio:false,indexAxis:o.h?'y':'x',onClick:(e,els)=>{if(!els.length||o.nof)return;const k=String(a[els[0].index][0]);F.s[i]=F.s[i]||new Set();F.s[i].has(k)?F.s[i].delete(k):F.s[i].add(k);render()},
+plugins:{legend:{display:!!pie,position:'bottom',labels:tc()},tooltip:{callbacks:{label:c=>{const x=a[c.dataIndex][1];return o.byq?` ${fmt(x.q)} Nos | ${cr(x.v)}`:` ${cr(x.v)} | ${fmt(x.q)} Nos | ${x.inv.size} docs`}}}},
+scales:pie?{}:{x:{ticks:{...tc(),callback:function(v){return o.h?(o.byq?fmt(v):cr(v)):this.getLabelForValue(v)}},grid:{color:css('--bd')}},y:{ticks:{...tc(),callback:function(v){return o.h?this.getLabelForValue(v):(o.byq?fmt(v):cr(v))}},grid:{color:css('--bd')}}}}}))}
+let AUTO=false,RESET=false,V3=false;const CH3={},MOB=matchMedia('(max-width:760px)').matches,SEP='\u0001';
+const tr=(t,n)=>String(t).length>n?String(t).slice(0,n-1)+'\u2026':String(t);
+function toggle(i,k){F.s[i]=F.s[i]||new Set();F.s[i].has(k)?F.s[i].delete(k):F.s[i].add(k);render()}
+function e3(id,opt){const el=document.getElementById(id);if(typeof echarts==='undefined'||!echarts.graphic){el.innerHTML='<div style="padding:20px;color:var(--mu)">3D engine could not load. Please check the internet connection and refresh.</div>';return}
+let c=CH3[id];if(!c){c=echarts.init(el);CH3[id]=c;c.on('click',p=>{if(c.__k)c.__k(p)})}
+c.__k=opt.__k;delete opt.__k;
+if(!RESET){try{const v=c.getOption().grid3D[0].viewControl,o=opt.grid3D.viewControl;['alpha','beta','distance'].forEach(k=>{if(isFinite(v[k]))o[k]=v[k]})}catch(e){}}
+c.setOption(opt,true)}
+window.addEventListener('resize',()=>Object.values(CH3).forEach(c=>c.resize()));
+function bar3(id,R,xi,yi,o={}){const m=o.byq?'q':'v',YL=o.yl||(o.byq?'Quantity':'Net sales'),A=new Map(),tx=new Map(),ty=new Map();
+R.forEach(r=>{const x=String(r[xi]),y=yi==null?YL:String(r[yi]),k=x+SEP+y,a=A.get(k)||{v:0,q:0,i:new Set()};a.v+=r[13];a.q+=r[12];a.i.add(r[10]);A.set(k,a)});
+A.forEach((a,k)=>{const p=k.split(SEP);tx.set(p[0],(tx.get(p[0])||0)+a[m]);ty.set(p[1],(ty.get(p[1])||0)+a[m])});
+let xs=[...tx.keys()];xs=o.chrono?xs.sort():xs.sort((a,b)=>tx.get(b)-tx.get(a));if(o.top)xs=xs.slice(0,o.top);
+let ys=[...ty.keys()];ys=o.ychrono?ys.sort():ys.sort((a,b)=>ty.get(b)-ty.get(a));ys=ys.slice(0,6);
+const xl=o.xl||(x=>x),yd=o.yf||(y=>y),XL=xs.map(xl),YD=ys.map(yd),LX=new Map(xs.map((x,i)=>[XL[i],x])),LY=new Map(ys.map((y,i)=>[YD[i],y]));
+const mu=css('--mu'),bd=css('--bd'),lbl={textStyle:{color:mu,fontSize:10}},lin={lineStyle:{color:mu}},spl={lineStyle:{color:bd}};
+const series=ys.map((y,j)=>({type:'bar3D',name:YD[j],shading:'lambert',bevelSize:.1,bevelSmoothness:2,label:{show:false},emphasis:{label:{show:false},itemStyle:{color:'#ffffff'}},
+data:xs.map((x,i)=>{const a=A.get(x+SEP+y);return{value:[XL[i],YD[j],a?Math.round(a[m]):0],itemStyle:{color:ys.length>1?PAL[j%PAL.length]:PAL[i%PAL.length],opacity:.93}}})}));
+e3(id+'_3d',{__k:p=>{if(!p.value)return;if(o.cy&&yi!=null){const y=LY.get(p.value[1]);if(y!=null)toggle(yi,y)}else if(!o.nof){const x=LX.get(p.value[0]);if(x!=null)toggle(xi,x)}},
+backgroundColor:'transparent',
+tooltip:{backgroundColor:'rgba(8,14,30,.94)',borderColor:css('--ac'),textStyle:{color:'#e8f3ff'},formatter:p=>{const x=LX.get(p.value[0]),y=LY.get(p.value[1]),a=A.get(x+SEP+y)||{v:0,q:0,i:new Set()};return '<b>'+p.value[0]+'</b>'+(yi==null?'':' &middot; '+p.value[1])+'<br/>Net sales: '+cr(a.v)+'<br/>Quantity: '+fmt(a.q)+' Nos<br/>Documents: '+a.i.size}},
+legend:ys.length>1?{data:YD,top:0,textStyle:{color:mu}}:{show:false},
+xAxis3D:{type:'category',data:XL,axisLabel:{interval:0,formatter:v=>tr(v,14),textStyle:lbl.textStyle},axisLine:lin,axisTick:lin,splitLine:spl},
+yAxis3D:{type:'category',data:YD,axisLabel:{formatter:v=>tr(v,14),textStyle:lbl.textStyle},axisLine:lin,axisTick:lin,splitLine:spl},
+zAxis3D:{type:'value',axisLabel:{formatter:v=>o.byq?fmt(v):cr(v),textStyle:lbl.textStyle},axisLine:lin,axisTick:lin,splitLine:spl},
+grid3D:{boxWidth:o.bw||150,boxDepth:ys.length>1?72:34,boxHeight:o.bh||72,viewControl:{projection:'perspective',autoRotate:AUTO,autoRotateSpeed:6,alpha:24,beta:o.beta||30,distance:o.dist||250,zoomSensitivity:MOB?0:1},light:{main:{intensity:1.3,alpha:35,beta:25},ambient:{intensity:.55}},axisPointer:{show:false}},
+series})}
+document.getElementById('rot').onclick=e=>{AUTO=!AUTO;e.target.textContent='Auto-rotate: '+(AUTO?'on':'off');Object.values(CH3).forEach(c=>c.setOption({grid3D:{viewControl:{autoRotate:AUTO}}}))};
+document.getElementById('rv').onclick=()=>{RESET=true;render();RESET=false};
+function applyMode(){document.body.classList.toggle('v3',V3);document.querySelectorAll('.cv canvas').forEach(c=>c.style.display=V3?'none':'');document.querySelectorAll('.cv div[id$="_3d"]').forEach(d=>d.style.display=V3?'':'none');['rot','rv'].forEach(i=>document.getElementById(i).style.display=V3?'':'none');document.getElementById('h3d').style.display=V3?'':'none';document.getElementById('v3').textContent='3D view: '+(V3?'on':'off')}
+document.getElementById('v3').onclick=()=>{V3=!V3;applyMode();render()};
+function table(el,head,list,tot){document.getElementById(el).innerHTML=`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(r=>`<tr>${r.map((c,j)=>`<td class="${/^-/.test(c)?'neg':''}">${c}</td>`).join('')}</tr>`).join('')}${tot?`<tr class="tot">${tot.map(c=>`<td>${c}</td>`).join('')}</tr>`:''}</tbody></table>`}
+function dimRows(rows,i,top,total,tv){const a=[...agg(rows,i).entries()].sort((x,y)=>y[1].v-x[1].v).slice(0,top);const mx=Math.max(...a.map(x=>Math.abs(x[1].v)),1);
+return a.map((x,n)=>[(i===9?(n+1)+'. ':'')+x[0],'\u20B9'+fmt(x[1].v)+`<span class="bar" style="width:${Math.round(Math.abs(x[1].v)/mx*60)}px"></span>`,total?(x[1].v/total*100).toFixed(1)+'%':'-',fmt(x[1].q),x[1].inv.size,x[1].q?'\u20B9'+fmt(x[1].v/x[1].q):'-'])}
+function trend(id,i,lf,R){const dm=agg(R,i),dk=[...dm.keys()].sort();
+chart(id,0,()=>({data:{labels:dk.map(lf),datasets:[{type:'bar',label:'Net sales',data:dk.map(d=>Math.round(dm.get(d).v)),backgroundColor:GR,borderRadius:4,yAxisID:'y'}]},
+options:{responsive:true,maintainAspectRatio:false,onClick:(e,els)=>{if(i!==14||!els.length)return;const k=dk[els[0].index];F.s[14]=F.s[14]||new Set();F.s[14].has(k)?F.s[14].delete(k):F.s[14].add(k);render()},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const x=dm.get(dk[c.dataIndex]);return ' '+cr(x.v)+' | '+x.inv.size+' docs | '+fmt(x.q)+' Nos'}}}},scales:{x:{ticks:tc(),grid:{display:false}},y:{ticks:{...tc(),callback:v=>cr(v)},grid:{color:css('--bd')}}}}}))}
+function render(){const R=sel(),T=agg(R,0,()=>1).get(1)||{v:0,q:0,inv:new Set()};sync();
+const inv=R.filter(r=>!r[11]),cn=R.filter(r=>r[11]),gv=inv.reduce((s,r)=>s+r[13],0),cv=cn.reduce((s,r)=>s+r[13],0),cus=new Set(R.map(r=>r[9])),nI=new Set(inv.map(r=>r[10])).size,nC=new Set(cn.map(r=>r[10])).size;
+const dd=new Set(R.map(r=>r[0])).size;
+const ms=uniq(14);document.getElementById('ttl').textContent='Sales Performance Dashboard'+(!ms.length?'':' \u2013 '+(ms.length===1?new Date(+ms[0].slice(0,4),+ms[0].slice(5)-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'}):lab(ms[0])+' to '+lab(ms.at(-1))));
+document.title=document.getElementById('ttl').textContent;
+const na=Object.values(F.s).filter(x=>x.size).length+((F.d0||F.d1)?1:0);document.getElementById('ftog').textContent='\u2630  Filters'+(na?' ('+na+' active)':'')+'  \u25BE';document.getElementById('cnt').textContent=`${fmt(R.length)} of ${fmt(D.length)} lines`;
+const K=[['Net sales',cr(T.v),'\u20B9'+fmt(T.v)],['Quantity (QtyNos)',fmt(T.q),'sheets / nos sold, net of returns'],['Gross invoiced',cr(gv),nI+' invoices'],['Credit notes',cr(cv),nC+' credit notes'],['Customers',fmt(cus.size),'unique billed parties'],['Avg invoice value',nI?cr(gv/nI):'-','gross / invoices'],['Avg realisation',T.q?'\u20B9'+fmt(T.v/T.q)+' /Nos':'-','net sales / net Nos'],['Avg daily sales',dd?cr(T.v/dd):'-',dd+' posting days']];
+document.getElementById('kp').innerHTML=K.map(k=>`<div class="k"><div class="l">${k[0]}</div><div class="v ${/^-/.test(k[1])?'neg':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+if(V3){bar3('ch_day',R,0,2,{chrono:1,xl:d=>d.slice(8)+' '+MON[+d.slice(5,7)-1],cy:1,bw:230});bar3('ch_mo',R,14,2,{chrono:1,xl:lab,bw:130});
+bar3('ch_rg',R,2,3);bar3('ch_br',R,1,3);bar3('ch_st',R,3,null);
+bar3('ch_gp',R,4,2);bar3('ch_ig',R,6,2);bar3('ch_sr',R,7,2);bar3('ch_sg',R,8,null,{top:10,byq:1});bar3('ch_em',R,5,2,{top:12,bw:210});bar3('ch_cu',R,9,null,{top:10,nof:1,bw:210});}else{trend('ch_day',0,d=>d.slice(8)+' '+MON[+d.slice(5,7)-1],R);trend('ch_mo',14,lab,R);
+dimChart('ch_rg',2,R,{pie:1});dimChart('ch_br',1,R,{pie:1});dimChart('ch_st',3,R,{pie:1});
+dimChart('ch_gp',4,R,{h:1});dimChart('ch_ig',6,R);dimChart('ch_sr',7,R);dimChart('ch_sg',8,R,{top:10,byq:1,h:1});dimChart('ch_em',5,R,{h:1});dimChart('ch_cu',9,R,{top:10,h:1,nof:1});
+}
+const H=['Name','Net sales (INR)','Share','Qty (Nos)','Documents','Avg \u20B9/Nos'];
+const tot=['Total','\u20B9'+fmt(T.v),'100%',fmt(T.q),T.inv.size,T.q?'\u20B9'+fmt(T.v/T.q):'-'];
+table('t_em',H,dimRows(R,5,50,T.v),tot);table('t_cu',H,dimRows(R,9,25,T.v),tot);
+const rg=uniq(2),st=uniq(3),M=new Map();R.forEach(r=>M.set(r[2]+'|'+r[3],(M.get(r[2]+'|'+r[3])||0)+r[13]));
+const used=st.filter(s=>rg.some(g=>M.get(g+'|'+s)));
+table('t_mx',['State',...used,'Total'],rg.map(g=>[g,...used.map(s=>fmt(M.get(g+'|'+s)||0)),fmt(used.reduce((a,s)=>a+(M.get(g+'|'+s)||0),0))]),['Total',...used.map(s=>fmt(rg.reduce((a,g)=>a+(M.get(g+'|'+s)||0),0))),fmt(T.v)]);
+const G=new Map(),m2=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});D.forEach(r=>{const k=(r[15]||'uploaded file')+'|'+r[14],o=G.get(k)||{n:0,v:0,q:0,i:new Set()};o.n++;o.v+=r[13];o.q+=r[12];o.i.add(r[10]);G.set(k,o)});
+table('t_src',['Source file','Month','Lines','Documents','Qty (Nos)','Net sales (INR)'],[...G.entries()].sort().map(([k,o])=>{const p=k.split('|');return[esc(p[0]),lab(p[1]),fmt(o.n),o.i.size,fmt(o.q),m2(o.v)]}),['All loaded data','',fmt(D.length),new Set(D.map(r=>r[10])).size,fmt(D.reduce((a,r)=>a+r[12],0)),m2(D.reduce((a,r)=>a+r[13],0))]);
+const L=R.slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[10]<b[10]?-1:1);
+document.getElementById('ln_n').textContent='showing '+fmt(Math.min(300,L.length))+' of '+fmt(L.length)+' filtered lines, sorted by date; use the filters to narrow down';
+table('t_ln',['Date','Invoice','Type','Customer','State','Branch','Sale type','Employee','Item group','Series','Sub group','Qty (Nos)','Net sales (INR)'],L.slice(0,300).map(r=>[r[0],esc(r[10]),r[11]?'Credit note':'Invoice',esc(r[9]),r[2],r[1],r[3],esc(r[5]),r[6],r[7],esc(r[8]),fmt(r[12]),m2(r[13])]));
+const mk=document.getElementById('mm').value,mths=uniq(14).filter(m=>R.some(r=>r[14]===m)),EM=new Map();
+R.forEach(r=>{const o=EM.get(r[5])||{t:0,m:{}},x=mk==='q'?r[12]:r[13];o.t+=x;o.m[r[14]]=(o.m[r[14]]||0)+x;EM.set(r[5],o)});
+const el=[...EM.entries()].sort((a,b)=>b[1].t-a[1].t),fv=x=>(x<0?'-':'')+(mk==='q'?'':'\u20B9')+fmt(Math.abs(x)),tm=m=>el.reduce((a,x)=>a+(x[1].m[m]||0),0),T2=el.reduce((a,x)=>a+x[1].t,0),lm=mths.at(-1),pm=mths.at(-2);
+const chg=(a,b)=>{if(mths.length<2)return '-';if(!b)return a?'New':'-';const p=(a-b)/Math.abs(b)*100;return (p>=0?'+':'')+p.toFixed(1)+'%'};
+const top=el.slice(0,10);
+if(V3){bar3('ch_em_mo',R,5,14,{top:10,byq:mk==='q',ychrono:1,yf:lab,bw:210})}else{chart('ch_em_mo',0,()=>({type:'bar',data:{labels:top.map(x=>x[0]),datasets:mths.map((m,j)=>({label:lab(m),data:top.map(x=>Math.round(x[1].m[m]||0)),backgroundColor:PAL[j%PAL.length],borderRadius:3}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:tc()},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+(mk==='q'?fmt(c.raw)+' Nos':cr(c.raw))}}},scales:{x:{ticks:tc(),grid:{display:false}},y:{ticks:{...tc(),callback:v=>mk==='q'?fmt(v):cr(v)},grid:{color:css('--bd')}}}}}));}
+table('t_emm',['Employee / channel',...mths.map(lab),'Total','Share',mths.length>1?'Change '+lab(lm)+' vs '+lab(pm):'Change'],el.map(([n,o])=>[esc(n),...mths.map(m=>fv(o.m[m]||0)),fv(o.t),T2?(o.t/T2*100).toFixed(1)+'%':'-',chg(o.m[lm]||0,o.m[pm]||0)]),['Total',...mths.map(m=>fv(tm(m))),fv(T2),'100%',chg(tm(lm),tm(pm))]);}
+try{localStorage.removeItem('salesUP')}catch(e){}UP=[];
+refresh();say('No data loaded yet. Click "Upload month file(s)" and choose your monthly Excel file(s).');
+(function(){const m=document.querySelector('meta[name=viewport]'),b=document.getElementById('dv');if(!m||!b||!(screen.width<=900||innerWidth<=900))return;b.style.display='';let on=false;try{on=localStorage.getItem('deskview')==='1'}catch(e){}
+function ap(){m.setAttribute('content',on?'width=1440':'width=device-width, initial-scale=1, viewport-fit=cover');b.textContent=on?'Mobile view':'Desktop view'}
+b.onclick=()=>{on=!on;try{localStorage.setItem('deskview',on?'1':'0')}catch(e){}ap();setTimeout(()=>{window.dispatchEvent(new Event('resize'));render()},200)};ap()})();
+(async()=>{if(!(window.claude&&window.claude.use)){say('Opened as a plain file: cloud sync is not available, so uploads stay on this device until the page closes.');return}
+const t=setTimeout(()=>say('Cloud sync is slow to answer; the data shown may be out of date.'),10000);
+try{const db=await window.claude.use('db'),us=await window.claude.use('user');
+if(!db){clearTimeout(t);say('Cloud sync is not available in this view, so uploads stay on this device until the page closes.');return}
+DB=db;CAN=us?!!(await us.canEdit()):false;applyCan();
+db.collection('sales_files').onSnapshot(snap=>{clearTimeout(t);assemble(snap.docs.map(d=>d.data()));refresh();say(FL.length?'Synced: files uploaded on any device appear on every device (PC and mobile).':CAN?'No data loaded yet. Click "Upload month file(s)" and choose your monthly Excel file(s). Uploaded data is saved and also shows on your mobile.':'No data has been uploaded yet.')},err=>{clearTimeout(t);say('Cloud sync error ('+((err&&err.code)||'unknown')+').')})}catch(x){clearTimeout(t);say('Cloud sync is not available in this view.')}})();
+</script></body></html>
