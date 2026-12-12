@@ -3,13 +3,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sales Dashboard</title>
 
-<!-- External Libraries (Charts, Excel Parsing, 3D) -->
+<!-- External Libraries -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js"></script>
 
-<!-- Firebase SDK (Compat version for easy browser use) -->
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -120,7 +120,19 @@ table{font-size:14px}th,td{padding:8px 10px}
 </style>
 </head><body>
 <header><div><h1 id="ttl">Sales Performance Dashboard</h1><small>Value = NetAfterDisc (INR) &nbsp;|&nbsp; Quantity = QtyNos</small></div>
-<div><span id="cnt" style="margin-right:10px;color:#b8c4e6"></span><input type="file" id="up" accept=".xlsx,.xls,.xlsm" multiple hidden><button id="upb">Upload month file(s)</button> <button id="rst">Reset filters</button> <button id="dv" style="display:none">Desktop view</button> <button id="v3">3D view: off</button> <button id="rot" style="display:none">Auto-rotate: off</button> <button id="rv" style="display:none">Reset 3D view</button> <button id="th">Theme</button></div></header>
+<div>
+<span id="cnt" style="margin-right:10px;color:#b8c4e6"></span>
+<input type="file" id="up" accept=".xlsx,.xls,.xlsm" multiple hidden>
+<button id="upb" style="display:none;">Upload month file(s)</button> 
+<button id="loginBtn">Admin Login</button>
+<button id="logoutBtn" style="display:none;">Logout</button>
+<button id="rst">Reset filters</button> 
+<button id="dv" style="display:none">Desktop view</button> 
+<button id="v3">3D view: off</button> 
+<button id="rot" style="display:none">Auto-rotate: off</button> 
+<button id="rv" style="display:none">Reset 3D view</button> 
+<button id="th">Theme</button>
+</div></header>
 <div class="wrap">
 <div class="note" id="msg"></div>
 <div id="files" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
@@ -150,7 +162,7 @@ table{font-size:14px}th,td{padding:8px 10px}
 <p class="note">Notes: NetAfterDisc is recorded once per document in the source export (on one line of each invoice or credit note), so totals by date, state, branch, customer, sale type and employee are exact; item-group, series and sub-group value splits assign the whole document value to the line that carries it. Quantity (QtyNos) is line-level and exact on every dimension. Credit notes carry negative values and are netted in Net Sales. Series labels 5STAR/6 Star were standardised to 5Star/6Star.</p>
 </div>
 <script>
-const BASE=[];let D=[],UP=[],DB=null,CAN=true,FL=[];
+const BASE=[];let D=[],UP=[],DB=null,CAN=false,FL=[];
 const F={d0:'',d1:'',s:{}};const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const DIMS=[['Month',14],['Customer',9],['State',2],['Branch',1],['Sale type',3],['Customer group',4],['Sales employee',5],['Item group',6],['Series',7],['Sub group',8],['Document',11]];
 const lab=v=>v===1?'Credit note':v===0?'Invoice':/^\d{4}-\d\d$/.test(v)?MON[+v.slice(5)-1]+' '+v.slice(0,4):v;
@@ -285,7 +297,7 @@ function ap(){m.setAttribute('content',on?'width=1440':'width=device-width, init
 b.onclick=()=>{on=!on;try{localStorage.setItem('deskview',on?'1':'0')}catch(e){}ap();setTimeout(()=>{window.dispatchEvent(new Event('resize'));render()},200)};ap()})();
 
 // ==========================================
-// FIREBASE CLOUD DATABASE CONNECTION
+// FIREBASE CLOUD DATABASE CONNECTION (SECURE)
 // ==========================================
 const firebaseConfig = {
   apiKey: "AIzaSyAl_HABk2Xi8gkK6tBYSeV6c9Z_qE4RrQ",
@@ -299,40 +311,57 @@ const firebaseConfig = {
 
 // Initialize Firebase
 firebase.initializeApp(firebaseConfig);
-DB = firebase.firestore(); // Map Firebase to the DB variable the script expects
-CAN = true; // Allow uploads
-applyCan();
+DB = firebase.firestore(); 
+const auth = firebase.auth();
 
-// Sign in anonymously so you can upload data
-firebase.auth().signInAnonymously().catch((error) => {
-  console.error("Auth error:", error);
-  say('❌ Could not sign in to upload data.');
+// Admin Login Logic
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const email = prompt("Enter your Admin Email:");
+  const password = prompt("Enter your Admin Password:");
+  if (email && password) {
+    auth.signInWithEmailAndPassword(email, password)
+      .catch(err => alert("Login failed: " + err.message));
+  }
 });
 
-// Check connection and load data in real-time
+// Admin Logout Logic
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  auth.signOut();
+});
+
+// Listen to Login State
+auth.onAuthStateChanged(user => {
+  // YOUR EMAIL IS HARDCODED HERE
+  const adminEmail = "shiva.dubbaka01@gmail.com"; 
+  
+  if (user && user.email === adminEmail) {
+    // You are logged in as Admin
+    CAN = true;
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+    say('✅ Logged in as Admin. You can upload files.');
+  } else {
+    // Public viewer
+    CAN = false;
+    document.getElementById('loginBtn').style.display = 'inline-block';
+    document.getElementById('logoutBtn').style.display = 'none';
+    say('View-only mode. Click "Admin Login" to upload files.');
+  }
+  applyCan(); // Shows/hides the upload button based on login
+});
+
+// Load Data in real-time
 (async () => {
   try {
-    say('Connecting to cloud database...');
-    
-    // Listen for real-time updates from the cloud
     DB.collection('sales_files').onSnapshot((snapshot) => {
       const docs = snapshot.docs.map(doc => doc.data());
       assemble(docs);
       refresh();
-      
-      if (FL.length > 0) {
-        say('✅ Synced: Data loaded from cloud. Changes will appear on all devices.');
-      } else {
-        say('No data uploaded yet. Click "Upload month file(s)" to add Excel files.');
-      }
     }, (error) => {
       console.error("Firebase error:", error);
-      say('❌ Could not connect to the cloud database. Please check your internet.');
     });
-
   } catch (error) {
     console.error("Firebase init error:", error);
-    say('❌ Cloud sync is not available.');
   }
 })();
 </script></body></html>
