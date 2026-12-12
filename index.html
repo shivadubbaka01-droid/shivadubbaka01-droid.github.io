@@ -434,8 +434,8 @@
         <li><a href="#experience">Experience</a></li>
         
         <!-- MENU ITEMS WITH PASSWORD -->
-        <li><a href="#" id="nav-perf">Performance Report 🔒</a></li>
-        <li><a href="#" id="nav-daily">Daily Sales Report 🔒</a></li>
+        <li><a href="javascript:void(0);" id="nav-perf" onclick="checkPassword()">Performance Report 🔒</a></li>
+        <li><a href="javascript:void(0);" id="nav-daily" onclick="checkDaily()">Daily Sales Report 🔒</a></li>
 
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -719,30 +719,31 @@
   </footer>
 
   <script>
-    // ---------- PASSWORD PROTECTED DASHBOARD ROUTING ----------
-    const PASS_KEY = "6393"; // Your secret key
-
-    document.getElementById('nav-perf').addEventListener('click', (e) => {
-      e.preventDefault(); // Stops the page from jumping to the top
+    // ==========================================
+    // PASSWORD SCRIPT (SUPER SIMPLE VERSION)
+    // ==========================================
+    function checkPassword() {
       const key = prompt("🔒 Enter access key for the Performance Report:");
-      if (key === PASS_KEY) {
+      if (key === "6393") {
         window.location.href = "dashboard.html";
       } else if (key !== null) {
         alert("❌ Incorrect key. Access denied.");
       }
-    });
+    }
 
-    document.getElementById('nav-daily').addEventListener('click', (e) => {
-      e.preventDefault();
+    function checkDaily() {
       const key = prompt("🔒 Enter access key for the Daily Sales Report:");
-      if (key === PASS_KEY) {
+      if (key === "6393") {
         alert("🚧 Daily Sales Report is under construction. Redirecting to Performance Report.");
         window.location.href = "dashboard.html";
       } else if (key !== null) {
         alert("❌ Incorrect key. Access denied.");
       }
-    });
+    }
 
+    // ==========================================
+    // ANIMATION SCRIPT
+    // ==========================================
     // ---------- progress bar ----------
     const progress = document.getElementById('progress');
     window.addEventListener('scroll', () => {
