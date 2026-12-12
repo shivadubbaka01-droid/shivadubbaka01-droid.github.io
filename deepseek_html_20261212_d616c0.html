@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dubbaka Shivaprasad — Sales Coordination, Reporting & O2C Support</title>
+  <meta name="description" content="Sales coordination professional with 9+ years in building materials — O2C support, debtor monitoring, sales reporting, and MIS dashboards. Based in Hyderabad.">
+  <meta name="author" content="Dubbaka Shivaprasad">
+  <link rel="canonical" href="https://dubbaka.in/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Dubbaka Shivaprasad — Sales Coordination & Reporting">
+  <meta property="og:description" content="9+ years turning sales operations into clean reporting — O2C support, debtor monitoring, and MIS dashboards.">
+  <meta property="og:url" content="https://dubbaka.in/">
+  <meta property="og:image" content="https://dubbaka.in/og-image.png">
+  <meta property="og:site_name" content="Dubbaka Shivaprasad">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dubbaka Shivaprasad",
+    "url": "https://dubbaka.in/",
+    "jobTitle": "Sales Coordinator",
+    "telephone": "+91-89859-35760",
+    "email": "shiva@dubbaka.in",
+    "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Osmania University" },
+    "knowsAbout": ["Sales Coordination", "Order-to-Cash", "Debtor Monitoring", "MIS Reporting", "Sales Analytics", "ACP Products"],
+    "sameAs": ["https://www.linkedin.com/in/shiva-prasad-dubbaka-94174b299"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #08060f;
+      --bg-soft: #0f0b1a;
+      --fg: #f5f3ff;
+      --muted: rgba(245,243,255,0.62);
+      --line: rgba(255,255,255,0.1);
+      --line-strong: rgba(255,255,255,0.24);
+
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+
+      --gradient-hero: linear-gradient(120deg, #8b5cf6 0%, #ec4899 45%, #06b6d4 100%);
+      --gradient-warm: linear-gradient(120deg, #ec4899 0%, #f59e0b 100%);
+
+      --mono: "DM Mono", ui-monospace, monospace;
+      --sans: "Manrope", system-ui, -apple-system, sans-serif;
+      --max: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #liquid { display: none; }
+      .cursor-glow, .particles, .ripple, .btn-primary::before { display: none !important; }
+      .hero h1 .word > span, .fade-up, .reveal {
+        opacity: 1 !important; transform: none !important; animation: none !important; filter: none !important;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { opacity: 0.85; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--violet); color: white; }
+
+    /* Progress Bar */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--gradient-hero);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Cursor Glow */
+    .cursor-glow {
+      position: fixed; top: 0; left: 0;
+      width: 450px; height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,0.4) 0%, rgba(236,72,153,0.15) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+      will-change: transform;
+      transform: translate3d(-500px, -500px, 0);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    body:hover .cursor-glow { opacity: 0.85; }
+    @media (hover: none) { .cursor-glow { display: none; } }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 90;
+      backdrop-filter: blur(16px);
+      background: rgba(8,6,15,0.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 1.5rem;
+    }
+    .brand {
+      font-family: var(--mono); font-size: 0.85rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .brand::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gradient-hero);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 0.75rem;
+      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65;
+      position: relative;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { opacity: 1; color: var(--fg); }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -6px;
+      width: 100%; height: 1px; background: var(--gradient-hero);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.35s ease;
+    }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after {
+      transform: scaleX(1); transform-origin: left;
+    }
+    .nav-toggle {
+      display: none; background: none; border: none; color: inherit; cursor: pointer;
+      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg-soft);
+        border-bottom: 1px solid var(--line); display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-top: 1px solid var(--line); }
+      .nav-links a { display: block; padding: 1rem 1.5rem; }
+      .nav-links a::after { display: none; }
+    }
+
+    /* Layout */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+    section { padding: 6rem 0; border-top: 1px solid var(--line); position: relative; }
+    section:first-of-type { border-top: none; }
+    @media (max-width: 720px) { section { padding: 4rem 0; } }
+
+    .section-title {
+      font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.16em;
+      text-transform: uppercase; opacity: 0.55; margin-bottom: 2.5rem;
+      display: flex; align-items: baseline; gap: 1rem;
+    }
+    .section-title span {
+      background: var(--gradient-hero); background-size: 200% 200%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; animation: shimmer 6s ease infinite;
+    }
+
+    /* Hero */
+    .hero { padding: 7rem 0 6rem; position: relative; overflow: hidden; isolation: isolate; }
+    @media (max-width: 720px) { .hero { padding: 4.5rem 0 4rem; } }
+
+    #liquid {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: -1; filter: blur(40px) saturate(1.4); opacity: 0.75;
+      mix-blend-mode: screen; pointer-events: none;
+    }
+
+    .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .particle { position: absolute; border-radius: 50%; animation: floatUp linear infinite; }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.1; }
+      100% { opacity: 0; transform: translateY(-120vh) scale(1); }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 0.75rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.5rem;
+      display: inline-flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gradient-hero); }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6.5vw, 4.8rem); font-weight: 700;
+      line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; margin-bottom: 1.75rem;
+    }
+    .hero h1 em {
+      font-style: normal; background: var(--gradient-hero);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; background-size: 200% 200%;
+      animation: shimmer 8s ease infinite;
+    }
+    @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .hero h1 .word { display: inline-block; }
+    .hero h1 .word > span {
+      display: inline-block; opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero h1 .word:nth-child(1) > span { animation-delay: 0.05s; }
+    .hero h1 .word:nth-child(2) > span { animation-delay: 0.15s; }
+    .hero h1 .word:nth-child(3) > span { animation-delay: 0.25s; }
+    .hero h1 .word:nth-child(4) > span { animation-delay: 0.35s; }
+    .fade-up { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .hero-sub { max-width: 40rem; font-size: 1.1rem; line-height: 1.65; color: var(--muted); margin-bottom: 2.5rem; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.09em;
+      text-transform: uppercase; padding: 0.95rem 1.7rem; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 0.5rem; position: relative;
+      transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.2s;
+      cursor: pointer; border: none; overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--gradient-hero); background-size: 200% 200%; color: white;
+      animation: shimmer 6s ease infinite; box-shadow: 0 8px 30px -10px rgba(139,92,246,0.6);
+    }
+    .btn-primary::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      transform: translateX(-120%); transition: transform 0.7s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(120%); }
+    .btn-primary:hover { box-shadow: 0 12px 40px -10px rgba(236,72,153,0.7); opacity: 1; }
+    .btn-ghost { border: 1px solid var(--line-strong); color: var(--fg); background: transparent; }
+    .btn-ghost:hover { border-color: var(--violet); color: var(--violet); opacity: 1; }
+
+    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.5); transform: scale(0); animation: rippleExpand 0.7s ease-out; pointer-events: none; }
+    .btn-ghost .ripple { background: rgba(139,92,246,0.5); }
+    @keyframes rippleExpand { to { transform: scale(4); opacity: 0; } }
+
+    /* Hero Stats */
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); perspective: 1000px;
+    }
+    @media (max-width: 640px) { .hero-stats { grid-template-columns: 1fr; gap: 1rem; } }
+
+    .stat-card {
+      padding: 1.25rem 1rem; border-radius: 12px;
+      background: rgba(255,255,255,0.02); border: 1px solid var(--line);
+      transition: transform 0.15s ease, border-color 0.3s, background 0.3s;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .stat-card:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.04); }
+    .stat-num {
+      font-family: var(--mono); font-size: 2rem; letter-spacing: -0.02em; line-height: 1;
+      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; transform: translateZ(20px); display: inline-block;
+    }
+    .stat-label {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-top: 0.5rem;
+      transform: translateZ(10px); display: block;
+    }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
+    @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .about-lead {
+      font-size: 1.35rem; line-height: 1.5; font-weight: 500; margin-bottom: 1.5rem;
+      background: linear-gradient(120deg, #f5f3ff 0%, #c4b5fd 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .about-body p { color: var(--muted); margin-bottom: 1rem; }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    /* Work */
+    .work-item {
+      border-top: 1px solid var(--line); padding: 2rem 1.5rem; margin: 0 -1.5rem;
+      border-radius: 0; transition: transform 0.35s ease, box-shadow 0.4s ease, background 0.4s ease;
+      position: relative;
+    }
+    .work-item:last-child { border-bottom: 1px solid var(--line); }
+    .work-item[open] { background: rgba(139,92,246,0.05); box-shadow: inset 3px 0 0 var(--violet); transform: translateX(6px); }
+    .work-item:hover:not([open]) { transform: translateX(6px); box-shadow: inset 3px 0 0 rgba(139,92,246,0.4); }
+    .work-item summary {
+      list-style: none; cursor: pointer; display: grid;
+      grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: baseline;
+    }
+    .work-item summary::-webkit-details-marker { display: none; }
+    .work-num {
+      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em;
+      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .work-title { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
+    .work-meta { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); white-space: nowrap; }
+    .work-item summary:hover .work-title {
+      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .work-body {
+      padding: 1.5rem 0 0.5rem 2.5rem; display: grid; gap: 1.5rem;
+      animation: slideDown 0.35s ease;
+    }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 640px) {
+      .work-item summary { grid-template-columns: auto 1fr; }
+      .work-meta { grid-column: 1 / -1; }
+      .work-body { padding-left: 0; }
+    }
+    .work-body img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+    .work-detail { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
+    @media (max-width: 640px) { .work-detail { grid-template-columns: 1fr; gap: 0.5rem; } }
+    .work-detail dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--violet); }
+    .work-detail dd { margin: 0; color: var(--fg); }
+
+    /* Experience */
+    .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+    .exp-item:last-child { border-bottom: 1px solid var(--line); }
+    @media (max-width: 720px) { .exp-item { grid-template-columns: 1fr; gap: 0.75rem; } }
+    .exp-dates { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); }
+    .exp-dates::before {
+      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gradient-hero); margin-right: 0.6rem; vertical-align: middle;
+      box-shadow: 0 0 12px rgba(139,92,246,0.7); animation: pulse 2.5s ease-in-out infinite;
+    }
+    .exp-role { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .exp-co { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .exp-list { list-style: none; display: grid; gap: 0.5rem; }
+    .exp-list li { padding-left: 1.25rem; position: relative; font-size: 0.95rem; color: var(--muted); }
+    .exp-list li::before {
+      content: "—"; position: absolute; left: 0;
+      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; font-weight: 700;
+    }
+
+    /* Skills */
+    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+    @media (max-width: 720px) { .skill-groups { grid-template-columns: 1fr; gap: 2rem; } }
+    .skill-group h3 { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-family: var(--mono); font-size: 0.75rem; padding: 0.4rem 0.9rem;
+      border: 1px solid var(--line-strong); border-radius: 999px; letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s; cursor: default;
+    }
+    .tag:hover { border-color: var(--violet); color: white; background: rgba(139,92,246,0.15); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .contact-lead { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1.5rem; }
+    .contact-lead em { font-style: normal; background: var(--gradient-warm); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .contact-direct { display: grid; gap: 0; margin-top: 2rem; }
+    .contact-direct a {
+      display: grid; grid-template-columns: 90px 1fr; gap: 1rem; padding: 1rem 0;
+      border-top: 1px solid var(--line); align-items: baseline;
+      transition: padding-left 0.2s, border-color 0.2s;
+    }
+    .contact-direct a:last-child { border-bottom: 1px solid var(--line); }
+    .contact-direct a:hover { padding-left: 0.5rem; border-color: var(--violet); opacity: 1; }
+    .contact-direct span:first-child { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+    .contact-form { display: grid; gap: 0.6rem; }
+    .contact-form label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.75rem; }
+    .contact-form input, .contact-form textarea {
+      background: transparent; color: inherit; border: 1px solid var(--line-strong);
+      border-radius: 6px; padding: 0.85rem; font: inherit; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,92,246,0.2);
+    }
+    .contact-form .btn { margin-top: 1.25rem; justify-self: start; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 2.5rem 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-inner p { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
+    .footer-inner a {
+      background: var(--gradient-hero); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">Dubbaka Shivaprasad</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" id="navToggle">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <!-- NEW MENU ITEMS ADDED HERE -->
+        <li><a href="#" id="nav-perf">Performance Report 🔒</a></li>
+        <li><a href="#" id="nav-daily">Daily Sales Report 🔒</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="liquid" aria-hidden="true"></canvas>
+      <div class="particles" aria-hidden="true"></div>
+      
+      <div class="wrap">
+        <p class="hero-eyebrow fade-up" style="animation-delay:0s">Sales Coordination · Reporting · O2C</p>
+        <h1>
+          <span class="word"><span>Sales</span></span>
+          <span class="word"><span>operations,</span></span>
+          <span class="word"><span><em>made</em></span></span>
+          <span class="word"><span><em>legible.</em></span></span>
+        </h1>
+        <p class="hero-sub fade-up" style="animation-delay:0.55s">
+          Nine years in building materials turning messy order data, receivables,
+          and sales pipelines into clean reporting that management can act on.
+          Currently supporting ACP product sales — panels, louvers, and baffles.
+        </p>
+        <div class="hero-ctas fade-up" style="animation-delay:0.7s">
+          <a class="btn btn-primary" href="#work">View my work</a>
+          <a class="btn btn-ghost" href="/resume.pdf" download>Download résumé</a>
+        </div>
+
+        <div class="hero-stats fade-up" style="animation-delay:0.85s">
+          <div class="stat-card" data-tilt>
+            <div class="stat-num"><span data-count="9">0</span>+</div>
+            <div class="stat-label">Years in sales ops</div>
+          </div>
+          <div class="stat-card" data-tilt>
+            <div class="stat-num">O2C</div>
+            <div class="stat-label">End-to-end support</div>
+          </div>
+          <div class="stat-card" data-tilt>
+            <div class="stat-num">MIS</div>
+            <div class="stat-label">Dashboards & reporting</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap" data-stagger>
+        <h2 class="section-title reveal"><span>01</span> About</h2>
+        <div class="about-grid">
+          <div>
+            <p class="about-lead reveal">
+              I keep sales teams moving — and keep the numbers honest.
+            </p>
+          </div>
+          <div class="about-body">
+            <p class="reveal">
+              For over nine years I've worked inside the building materials sector —
+              first at Prism Johnson (RMC Readymix), where I supported sales
+              coordination and spent eighteen months in the debtor monitoring cell,
+              and now at Viva Composite Panel, supporting sales for ACP products.
+            </p>
+            <p class="reveal">
+              My work sits at the junction between sales, finance, and operations:
+              coordinating orders, chasing receivables, preparing quotations,
+              and building the dashboards and MIS reports that management uses
+              in regional business reviews.
+            </p>
+            <p class="reveal">
+              I work primarily in Excel and PowerPoint, and I'm steadily
+              building out my toolkit toward Power BI and workflow automation
+              — because clean reporting is only useful when it's fast to produce
+              and easy to trust.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <div class="wrap" data-stagger>
+        <h2 class="section-title reveal"><span>02</span> Selected Work</h2>
+
+        <details class="work-item reveal">
+          <summary>
+            <span class="work-num">01</span>
+            <span class="work-title">Sales MIS & Dashboard Reporting</span>
+            <span class="work-meta">Reporting · Excel · PowerPoint</span>
+          </summary>
+          <div class="work-body">
+            <img src="/assets/work/mis-dashboard.png" alt="Sales MIS dashboard preview" loading="lazy" onerror="this.style.display='none'">
+            <dl class="work-detail">
+              <dt>Context</dt>
+              <dd>Regional sales reviews at Prism Johnson needed a single view of order flow, sales performance, and pending documentation — assembled across multiple teams and formats.</dd>
+              <dt>What I did</dt>
+              <dd>Designed and maintained the recurring MIS pack in Excel, feeding leadership-facing PowerPoint decks with order status, sales summaries, and pending-action snapshots for each regional review.</dd>
+              <dt>Outcome</dt>
+              <dd>Standardised the reporting format across reviews, giving management one consistent view instead of reconstructed slide decks each cycle.</dd>
+            </dl>
+          </div>
+        </details>
+
+        <details class="work-item reveal">
+          <summary>
+            <span class="work-num">02</span>
+            <span class="work-title">Debtor Ageing & Collections Follow-up</span>
+            <span class="work-meta">Receivables · Ageing · Reconciliation</span>
+          </summary>
+          <div class="work-body">
+            <img src="/assets/work/debtor-ageing.png" alt="Debtor ageing report preview" loading="lazy" onerror="this.style.display='none'">
+            <dl class="work-detail">
+              <dt>Context</dt>
+              <dd>Eighteen months in the Debtor Monitoring Cell at Prism Johnson, responsible for tracking outstanding balances across customer accounts and flagging overdue receivables.</dd>
+              <dt>What I did</dt>
+              <dd>Prepared debtor ageing reports, coordinated with sales and accounts on payment discrepancies, and drove structured follow-ups on overdue accounts to keep collections visible week-on-week.</dd>
+              <dt>Outcome</dt>
+              <dd>Gave the collections team a clean, aged view of receivables — making it easier to prioritise follow-ups and surface discrepancies early.</dd>
+            </dl>
+          </div>
+        </details>
+
+        <details class="work-item reveal">
+          <summary>
+            <span class="work-num">03</span>
+            <span class="work-title">Order-to-Cash (O2C) Coordination</span>
+            <span class="work-meta">O2C · Quotations · Documentation</span>
+          </summary>
+          <div class="work-body">
+            <img src="/assets/work/o2c-flow.png" alt="Order-to-cash flow preview" loading="lazy" onerror="this.style.display='none'">
+            <dl class="work-detail">
+              <dt>Context</dt>
+              <dd>Sales coordination at Prism Johnson required tight handoffs between sales, operations, and finance — from initial quotation through to order confirmation and payment.</dd>
+              <dt>What I did</dt>
+              <dd>Coordinated sales order documentation, quotations, pricing updates, and customer follow-ups, while keeping sales teams and internal departments aligned on status and open issues.</dd>
+              <dt>Outcome</dt>
+              <dd>Reduced friction at handoff points — keeping order flow visible and moving, and resolving informational gaps between teams before they became escalations.</dd>
+            </dl>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap" data-stagger>
+        <h2 class="section-title reveal"><span>03</span> Experience</h2>
+
+        <div class="exp-item reveal">
+          <div class="exp-dates">Jul 2026 — Present</div>
+          <div>
+            <h3 class="exp-role">Sales Coordinator</h3>
+            <p class="exp-co">Viva Composite Panel Pvt. Ltd. · Hyderabad</p>
+            <ul class="exp-list">
+              <li>Coordinate daily sales activities, customer requirements, quotations, and internal follow-ups.</li>
+              <li>Prepare sales dashboards and performance reports for management presentations.</li>
+              <li>Support customer enquiries for ACP panels, louvers, baffles, finishes, and specifications.</li>
+              <li>Handle sales documentation, sample coordination, and cross-team communication.</li>
+              <li>Provide supporting assistance for attendance coordination and office administration.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item reveal">
+          <div class="exp-dates">Apr 2017 — Apr 2026</div>
+          <div>
+            <h3 class="exp-role">Sales Coordinator</h3>
+            <p class="exp-co">Prism Johnson Limited — RMC Readymix · Hyderabad</p>
+            <ul class="exp-list">
+              <li>Supported Order-to-Cash activities including order coordination, sales documentation, debtor monitoring, and payment follow-ups.</li>
+              <li>Handled order documentation, quotations, pricing updates, and customer requirement follow-ups.</li>
+              <li>Prepared sales performance reports and management presentations for regional business reviews.</li>
+              <li>Coordinated with sales teams and internal departments for timely information flow and issue resolution.</li>
+            </ul>
+            <ul class="exp-list" style="margin-top: 1rem;">
+              <li><strong style="color: var(--fg);">Debtor Monitoring Cell (1.5 years):</strong> monitored outstanding balances, prepared ageing and outstanding reports, and coordinated payment discrepancy resolution across teams.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap" data-stagger>
+        <h2 class="section-title reveal"><span>04</span> Skills & Tools</h2>
+        <div class="skill-groups">
+          <div class="skill-group reveal">
+            <h3>Core Competencies</h3>
+            <div class="tags">
+              <span class="tag">Sales Coordination</span>
+              <span class="tag">O2C Support</span>
+              <span class="tag">Debtor Monitoring</span>
+              <span class="tag">Ageing Reports</span>
+              <span class="tag">Sales Documentation</span>
+              <span class="tag">Quotations & Pricing</span>
+              <span class="tag">MIS & Dashboards</span>
+              <span class="tag">Payment Follow-ups</span>
+              <span class="tag">Cross-functional Coordination</span>
+            </div>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools & Education</h3>
+            <div class="tags">
+              <span class="tag">MS Excel</span>
+              <span class="tag">PowerPoint</span>
+              <span class="tag">Word</span>
+              <span class="tag">Outlook</span>
+              <span class="tag">B.Com (Computers)</span>
+              <span class="tag">Osmania University</span>
+            </div>
+            <h3 style="margin-top: 2rem;">Languages</h3>
+            <div class="tags">
+              <span class="tag">Telugu</span>
+              <span class="tag">Hindi</span>
+              <span class="tag">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap" data-stagger>
+        <h2 class="section-title reveal"><span>05</span> Get in touch</h2>
+        <div class="contact-grid">
+          <div>
+            <p class="contact-lead reveal">
+              Open to conversations about <em>sales operations, reporting roles,
+              and O2C support.</em>
+            </p>
+            <div class="contact-direct">
+              <a href="mailto:shiva@dubbaka.in" class="reveal">
+                <span>Email</span><span>shiva@dubbaka.in</span>
+              </a>
+              <a href="tel:+918985935760" class="reveal">
+                <span>Phone</span><span>+91 89859 35760</span>
+              </a>
+              <a href="https://www.linkedin.com/in/shiva-prasad-dubbaka-94174b299" rel="me noopener" target="_blank" class="reveal">
+                <span>LinkedIn</span><span>linkedin.com/in/shiva-prasad-dubbaka ↗</span>
+              </a>
+              <a href="/resume.pdf" download class="reveal">
+                <span>Résumé</span><span>Download PDF ↓</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Dubbaka Shivaprasad · Hyderabad, India</p>
+      <p>
+        <a href="https://www.linkedin.com/in/shiva-prasad-dubbaka-94174b299" rel="me noopener" target="_blank">LinkedIn ↗</a>
+        · Built with plain HTML · Hosted on GitHub Pages
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- progress bar ----------
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = scrolled + '%';
+    }, { passive: true });
+
+    // ---------- mobile nav ----------
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.textContent = open ? 'Close' : 'Menu';
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Menu';
+    }));
+
+    // ---------- PASSWORD PROTECTED DASHBOARD ROUTING ----------
+    const PASS_KEY = "6393"; // Your secret key
+
+    document.getElementById('nav-perf').addEventListener('click', (e) => {
+      e.preventDefault();
+      const key = prompt("🔒 Enter access key for the Performance Report:");
+      if (key === PASS_KEY) {
+        window.location.href = "dashboard.html";
+      } else if (key !== null) {
+        alert("❌ Incorrect key. Access denied.");
+      }
+    });
+
+    document.getElementById('nav-daily').addEventListener('click', (e) => {
+      e.preventDefault();
+      const key = prompt("🔒 Enter access key for the Daily Sales Report:");
+      if (key === PASS_KEY) {
+        alert("🚧 Daily Sales Report is under construction. Redirecting to Performance Report.");
+        window.location.href = "dashboard.html";
+      } else if (key !== null) {
+        alert("❌ Incorrect key. Access denied.");
+      }
+    });
+
+    // ---------- date / year ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- reduced motion check ----------
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------- cursor glow ----------
+    (function cursorGlow() {
+      if (reduced || !matchMedia('(hover: hover)').matches) return;
+      const glow = document.getElementById('cursorGlow');
+      if (!glow) return;
+      let tx = -500, ty = -500, cx = -500, cy = -500;
+      document.addEventListener('mousemove', (e) => {
+        tx = e.clientX; ty = e.clientY;
+      }, { passive: true });
+      (function loop() {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        glow.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    // ---------- floating particles ----------
+    (function spawnParticles() {
+      if (reduced) return;
+      const host = document.querySelector('.particles');
+      if (!host) return;
+      const colors = [
+        'rgba(139,92,246,0.85)', 'rgba(236,72,153,0.85)',
+        'rgba(6,182,212,0.85)', 'rgba(245,158,11,0.75)'
+      ];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = (40 + Math.random() * 60) + '%';
+        const size = 2 + Math.random() * 5;
+        p.style.width = p.style.height = size + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.animationDuration = (8 + Math.random() * 8) + 's';
+        host.appendChild(p);
+      }
+    })();
+
+    // ---------- countup ----------
+    function animateCount(el, target, duration = 1500) {
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(eased * target);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    }
+    setTimeout(() => {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        animateCount(el, parseInt(el.dataset.count, 10));
+      });
+    }, 1200);
+
+    // ---------- stagger delays & scroll reveal ----------
+    document.querySelectorAll('[data-stagger]').forEach(group => {
+      group.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.setProperty('--d', (i * 0.06) + 's');
+      });
+    });
+
+    if (!reduced) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    }
+
+    // ---------- 3D tilt on stat cards ----------
+    if (!reduced && window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `rotateX(${y * -10}deg) rotateY(${x * 10}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // ---------- magnetic buttons & ripple ----------
+    if (!reduced && matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.25;
+          const y = (e.clientY - r.top - r.height / 2) * 0.35;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const r = btn.getBoundingClientRect();
+        const size = Math.max(r.width, r.height) * 1.2;
+        const span = document.createElement('span');
+        span.className = 'ripple';
+        span.style.width = span.style.height = size + 'px';
+        span.style.left = (e.clientX - r.left - size / 2) + 'px';
+        span.style.top  = (e.clientY - r.top  - size / 2) + 'px';
+        btn.appendChild(span);
+        setTimeout(() => span.remove(), 700);
+      });
+    });
+
+    // ---------- liquid canvas ----------
+    (function liquid() {
+      const canvas = document.getElementById('liquid');
+      if (!canvas) return;
+      if (reduced) return;
+
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = 1, rafId = null, active = true;
+
+      const blobs = [
+        { x: 0.18, y: 0.35, r: 0.34, color: 'rgba(139,92,246,0.85)', fx: 0.00032, fy: 0.00041, ax: 0.18, ay: 0.14, phase: 0.0 },
+        { x: 0.72, y: 0.42, r: 0.38, color: 'rgba(236,72,153,0.75)', fx: 0.00038, fy: 0.00029, ax: 0.16, ay: 0.20, phase: 1.7 },
+        { x: 0.55, y: 0.72, r: 0.30, color: 'rgba(6,182,212,0.68)', fx: 0.00027, fy: 0.00036, ax: 0.22, ay: 0.15, phase: 3.2 },
+        { x: 0.30, y: 0.62, r: 0.26, color: 'rgba(245,158,11,0.55)', fx: 0.00033, fy: 0.00044, ax: 0.14, ay: 0.18, phase: 4.9 },
+        { x: 0.85, y: 0.75, r: 0.28, color: 'rgba(99,102,241,0.6)', fx: 0.00041, fy: 0.00031, ax: 0.19, ay: 0.12, phase: 2.4 }
+      ];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.width  = Math.floor(canvas.clientWidth  * dpr);
+        H = canvas.height = Math.floor(canvas.clientHeight * dpr);
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        const minDim = Math.min(W, H);
+
+        for (const b of blobs) {
+          const cx = (b.x + Math.sin(t * b.fx + b.phase) * b.ax) * W;
+          const cy = (b.y + Math.cos(t * b.fy + b.phase * 1.3) * b.ay) * H;
+          const radius = b.r * minDim * (1 + Math.sin(t * 0.0004 + b.phase) * 0.18);
+
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          grad.addColorStop(0, b.color);
+          grad.addColorStop(0.55, b.color.replace(/[\d.]+\)$/, '0.25)'));
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function loop(t) {
+        if (!active) return;
+        draw(t);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { active = false; if (rafId) cancelAnimationFrame(rafId); }
+        else { active = true; rafId = requestAnimationFrame(loop); }
+      });
+      rafId = requestAnimationFrame(loop);
+    })();
+  </script>
+
+</body>
+</html>
