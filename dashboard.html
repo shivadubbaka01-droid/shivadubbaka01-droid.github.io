@@ -2,10 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sales Dashboard</title>
+
+<!-- External Libraries (Charts, Excel Parsing, 3D) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js"></script>
+
+<!-- Firebase SDK (Compat version for easy browser use) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f9;--card:#fff;--tx:#14213d;--mu:#667085;--bd:#e3e7ee;--ac:#1d4ed8;--ac2:#0f766e;--neg:#c2410c;--hd:#0b1f4d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1220;--card:#161d30;--tx:#e8ecf6;--mu:#9aa5bd;--bd:#27314a;--ac:#6b9bff;--ac2:#34d3b4;--neg:#fb923c;--hd:#0a1330}}
@@ -275,10 +283,56 @@ refresh();say('No data loaded yet. Click "Upload month file(s)" and choose your 
 (function(){const m=document.querySelector('meta[name=viewport]'),b=document.getElementById('dv');if(!m||!b||!(screen.width<=900||innerWidth<=900))return;b.style.display='';let on=false;try{on=localStorage.getItem('deskview')==='1'}catch(e){}
 function ap(){m.setAttribute('content',on?'width=1440':'width=device-width, initial-scale=1, viewport-fit=cover');b.textContent=on?'Mobile view':'Desktop view'}
 b.onclick=()=>{on=!on;try{localStorage.setItem('deskview',on?'1':'0')}catch(e){}ap();setTimeout(()=>{window.dispatchEvent(new Event('resize'));render()},200)};ap()})();
-(async()=>{if(!(window.claude&&window.claude.use)){say('Opened as a plain file: cloud sync is not available, so uploads stay on this device until the page closes.');return}
-const t=setTimeout(()=>say('Cloud sync is slow to answer; the data shown may be out of date.'),10000);
-try{const db=await window.claude.use('db'),us=await window.claude.use('user');
-if(!db){clearTimeout(t);say('Cloud sync is not available in this view, so uploads stay on this device until the page closes.');return}
-DB=db;CAN=us?!!(await us.canEdit()):false;applyCan();
-db.collection('sales_files').onSnapshot(snap=>{clearTimeout(t);assemble(snap.docs.map(d=>d.data()));refresh();say(FL.length?'Synced: files uploaded on any device appear on every device (PC and mobile).':CAN?'No data loaded yet. Click "Upload month file(s)" and choose your monthly Excel file(s). Uploaded data is saved and also shows on your mobile.':'No data has been uploaded yet.')},err=>{clearTimeout(t);say('Cloud sync error ('+((err&&err.code)||'unknown')+').')})}catch(x){clearTimeout(t);say('Cloud sync is not available in this view.')}})();
+
+// ==========================================
+// FIREBASE CLOUD DATABASE CONNECTION
+// ==========================================
+const firebaseConfig = {
+  apiKey: "AIzaSyAl_HABk2Xi8gkK6tBYSeV6c9Z_qE4RrQ",
+  authDomain: "dashboard-fdef9.firebaseapp.com",
+  projectId: "dashboard-fdef9",
+  storageBucket: "dashboard-fdef9.firebasestorage.app",
+  messagingSenderId: "1066298673952",
+  appId: "1:1066298673952:web:8888d63dcca443c171e545",
+  measurementId: "G-RKX2KLKSNQ"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+DB = firebase.firestore(); // Map Firebase to the DB variable the script expects
+CAN = true; // Allow uploads
+applyCan();
+
+// Sign in anonymously so you can upload data
+firebase.auth().signInAnonymously().catch((error) => {
+  console.error("Auth error:", error);
+  say('❌ Could not sign in to upload data.');
+});
+
+// Check connection and load data in real-time
+(async () => {
+  try {
+    say('Connecting to cloud database...');
+    
+    // Listen for real-time updates from the cloud
+    DB.collection('sales_files').onSnapshot((snapshot) => {
+      const docs = snapshot.docs.map(doc => doc.data());
+      assemble(docs);
+      refresh();
+      
+      if (FL.length > 0) {
+        say('✅ Synced: Data loaded from cloud. Changes will appear on all devices.');
+      } else {
+        say('No data uploaded yet. Click "Upload month file(s)" to add Excel files.');
+      }
+    }, (error) => {
+      console.error("Firebase error:", error);
+      say('❌ Could not connect to the cloud database. Please check your internet.');
+    });
+
+  } catch (error) {
+    console.error("Firebase init error:", error);
+    say('❌ Cloud sync is not available.');
+  }
+})();
 </script></body></html>
