@@ -20,6 +20,16 @@
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0d1220;--card:#161d30;--tx:#e8ecf6;--mu:#9aa5bd;--bd:#27314a;--ac:#6b9bff;--ac2:#34d3b4;--neg:#fb923c;--hd:#0a1330}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 Arial,Helvetica,sans-serif}
+body.locked header,body.locked .wrap{display:none}
+#authGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.auth-card{width:100%;max-width:380px;background:var(--glass,var(--card));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:14px;padding:28px 24px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.auth-card h2{margin:0 0 6px;font-family:'Orbitron','Segoe UI',Arial,sans-serif;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx)}
+.auth-card p{margin:0 0 18px;font-size:13px;color:var(--mu)}
+.auth-card label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:12px 0 4px}
+.auth-card input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:rgba(0,229,255,.05);color:var(--tx);font:inherit;font-size:15px}
+.auth-card input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 10px rgba(0,229,255,.3)}
+.auth-card button{width:100%;margin-top:18px;padding:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:none;border-radius:8px}
+#authErr{margin-top:12px;font-size:13px;color:var(--neg);min-height:18px}
 header{background:var(--hd);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 header h1{margin:0;font-size:20px}header small{color:#b8c4e6}
 button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:6px;padding:6px 12px}
@@ -118,13 +128,27 @@ table{font-size:14px}th,td{padding:8px 10px}
 }
 @media(min-width:1700px){.cv{height:360px}.cv.tall{height:430px}.k .v{font-size:24px}}
 </style>
-</head><body>
+</head><body class="locked">
+
+<!-- Login Gate -->
+<div id="authGate">
+  <form class="auth-card" id="authForm">
+    <h2>Sales Dashboard</h2>
+    <p>Sign in with your authorized email and password to continue.</p>
+    <label for="authEmail">Email</label>
+    <input type="email" id="authEmail" required autocomplete="username" placeholder="name@example.com">
+    <label for="authPass">Password</label>
+    <input type="password" id="authPass" required autocomplete="current-password" placeholder="Enter password">
+    <button type="submit" id="authSubmit">Sign In</button>
+    <div id="authErr"></div>
+  </form>
+</div>
+
 <header><div><h1 id="ttl">Sales Performance Dashboard</h1><small>Value = NetAfterDisc (INR) &nbsp;|&nbsp; Quantity = QtyNos</small></div>
 <div>
 <span id="cnt" style="margin-right:10px;color:#b8c4e6"></span>
 <input type="file" id="up" accept=".xlsx,.xls,.xlsm" multiple hidden>
 <button id="upb" style="display:none;">Upload month file(s)</button>
-<button id="loginBtn">Admin Login</button>
 <button id="logoutBtn" style="display:none;">Logout</button>
 <button id="rst">Reset filters</button>
 <button id="dv" style="display:none">Desktop view</button>
@@ -291,7 +315,6 @@ const top=el.slice(0,10);
 if(V3){bar3('ch_em_mo',R,5,14,{top:10,byq:mk==='q',ychrono:1,yf:lab,bw:210})}else{chart('ch_em_mo',0,()=>({type:'bar',data:{labels:top.map(x=>x[0]),datasets:mths.map((m,j)=>({label:lab(m),data:top.map(x=>Math.round(x[1].m[m]||0)),backgroundColor:PAL[j%PAL.length],borderRadius:3}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:tc()},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+(mk==='q'?fmt(c.raw)+' Nos':cr(c.raw))}}},scales:{x:{ticks:tc(),grid:{display:false}},y:{ticks:{...tc(),callback:v=>mk==='q'?fmt(v):cr(v)},grid:{color:css('--bd')}}}}}));}
 table('t_emm',['Employee / channel',...mths.map(lab),'Total','Share',mths.length>1?'Change '+lab(lm)+' vs '+lab(pm):'Change'],el.map(([n,o])=>[esc(n),...mths.map(m=>fv(o.m[m]||0)),fv(o.t),T2?(o.t/T2*100).toFixed(1)+'%':'-',chg(o.m[lm]||0,o.m[pm]||0)]),['Total',...mths.map(m=>fv(tm(m))),fv(T2),'100%',chg(tm(lm),tm(pm))]);}
 try{localStorage.removeItem('salesUP')}catch(e){}UP=[];
-refresh();say('No data loaded yet. Click "Upload month file(s)" and choose your monthly Excel file(s).');
 (function(){const m=document.querySelector('meta[name=viewport]'),b=document.getElementById('dv');if(!m||!b||!(screen.width<=900||innerWidth<=900))return;b.style.display='';let on=false;try{on=localStorage.getItem('deskview')==='1'}catch(e){}
 function ap(){m.setAttribute('content',on?'width=1440':'width=device-width, initial-scale=1, viewport-fit=cover');b.textContent=on?'Mobile view':'Desktop view'}
 b.onclick=()=>{on=!on;try{localStorage.setItem('deskview',on?'1':'0')}catch(e){}ap();setTimeout(()=>{window.dispatchEvent(new Event('resize'));render()},200)};ap()})();
@@ -309,56 +332,74 @@ const firebaseConfig = {
   measurementId: "G-RKX2KLKSNQ"
 };
 
-// Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 DB = firebase.firestore();
 const auth = firebase.auth();
+let unsub = null;
 
-// Admin Login Logic
-document.getElementById('loginBtn').addEventListener('click', () => {
-  const email = prompt("Enter your Admin Email:");
-  const password = prompt("Enter your Admin Password:");
-  if (email && password) {
-    auth.signInWithEmailAndPassword(email.trim(), password)
-      .catch(err => alert("Login failed: " + err.message));
+// Login Form Submit
+document.getElementById('authForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPass').value;
+  const errEl = document.getElementById('authErr');
+  const btn = document.getElementById('authSubmit');
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    document.getElementById('authPass').value = '';
+  } catch (err) {
+    errEl.textContent = 'Invalid email or password.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
   }
 });
 
-// Admin Logout Logic
+// Logout Logic
 document.getElementById('logoutBtn').addEventListener('click', () => {
   auth.signOut();
 });
 
-// Listen to Login State
+// Listen to Login State & Load Data Only When Authenticated
 auth.onAuthStateChanged(user => {
   const adminEmail = "shiva.dubbaka01@gmail.com";
+  const gate = document.getElementById('authGate');
 
-  if (user && user.email && user.email.toLowerCase() === adminEmail.toLowerCase()) {
-    CAN = true;
-    document.getElementById('loginBtn').style.display = 'none';
+  if (user) {
+    document.body.classList.remove('locked');
+    gate.style.display = 'none';
     document.getElementById('logoutBtn').style.display = 'inline-block';
-    say('✅ Logged in as Admin. You can upload files.');
-  } else {
-    CAN = false;
-    document.getElementById('loginBtn').style.display = 'inline-block';
-    document.getElementById('logoutBtn').style.display = 'none';
-    say('View-only mode. Click "Admin Login" to upload files.');
-  }
-  applyCan();
-});
 
-// Load Data in real-time
-(async () => {
-  try {
-    DB.collection('sales_files').onSnapshot((snapshot) => {
-      const docs = snapshot.docs.map(doc => doc.data());
-      assemble(docs);
-      refresh();
-    }, (error) => {
-      console.error("Firebase error:", error);
-    });
-  } catch (error) {
-    console.error("Firebase init error:", error);
+    if (user.email && user.email.toLowerCase() === adminEmail.toLowerCase()) {
+      CAN = true;
+      say('✅ Logged in as Admin. You can upload or remove files.');
+    } else {
+      CAN = false;
+      say('Signed in as ' + user.email + ' (View-only).');
+    }
+    applyCan();
+
+    if (!unsub) {
+      unsub = DB.collection('sales_files').onSnapshot((snapshot) => {
+        const docs = snapshot.docs.map(doc => doc.data());
+        assemble(docs);
+        refresh();
+      }, (error) => {
+        console.error("Firebase error:", error);
+        say('Could not load data: ' + error.message);
+      });
+    }
+  } else {
+    if (unsub) { unsub(); unsub = null; }
+    UP = []; FL = []; D = [];
+    CAN = false;
+    applyCan();
+    document.body.classList.add('locked');
+    gate.style.display = 'flex';
+    document.getElementById('logoutBtn').style.display = 'none';
   }
-})();
+});
 </script></body></html>
